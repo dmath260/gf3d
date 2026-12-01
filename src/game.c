@@ -13,8 +13,12 @@
 
 #include "gf2d_sprite.h"
 #include "gf2d_font.h"
+#include "gf2d_draw.h"
 #include "gf2d_actor.h"
 #include "gf2d_mouse.h"
+#include "gf2d_windows.h"
+#include "gf2d_windows_common.h"
+#include "gf2d_message_buffer.h"
 
 #include "gf3d_vgraphics.h"
 #include "gf3d_pipeline.h"
@@ -67,9 +71,11 @@ int main(int argc,char *argv[])
     //gf3d init
     gf3d_vgraphics_init("config/setup.cfg");
     draw_3d_init();
+    gf2d_draw_manager_init(1000);
     gfc_sound_init_config("config/audio.cfg");
     gf2d_font_init("config/font.cfg");
     gf2d_actor_init(1000);
+    gf2d_windows_init(128, "config/windows.cfg");
     gfc_config_def_load("defs/item.json");
     gfc_config_def_load("defs/pokemon.json");
     gfc_config_def_load("defs/move.json");
@@ -98,6 +104,10 @@ int main(int argc,char *argv[])
     arrows[1] = '>';
     arrows[2] = 'v';
     arrows[3] = '<';
+
+    // get this working
+    window_message_buffer(5, 1000, GFC_COLOR_GREEN, FT_Normal);
+    message_new("ALT+F4 to exit");
 
     // main game loop    
     while(!_done)

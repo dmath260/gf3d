@@ -267,6 +267,39 @@
     <ClInclude Include="..\include\battle_types.h">
       <Filter>Header Files\pmd</Filter>
     </ClInclude>
+    <ClInclude Include="..\include\gf2d_element_actor.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\gf2d_element_button.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\gf2d_element_entry.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\gf2d_element_label.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\gf2d_element_list.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\gf2d_element_scrollbar.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\gf2d_elements.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\gf2d_message_buffer.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\gf2d_windows.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\gf2d_windows_common.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\gf2d_draw.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\gfc\simple_logger\src\simple_logger.c">
@@ -448,6 +481,39 @@
     </ClCompile>
     <ClCompile Include="..\src\battle.c">
       <Filter>Source Files\pmd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf2d_element_actor.c">
+      <Filter>Source Files\gf3d</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf2d_element_button.c">
+      <Filter>Source Files\gf3d</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf2d_element_entry.c">
+      <Filter>Source Files\gf3d</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf2d_element_label.c">
+      <Filter>Source Files\gf3d</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf2d_element_list.c">
+      <Filter>Source Files\gf3d</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf2d_element_scrollbar.c">
+      <Filter>Source Files\gf3d</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf2d_elements.c">
+      <Filter>Source Files\gf3d</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf2d_message_buffer.c">
+      <Filter>Source Files\gf3d</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf2d_windows.c">
+      <Filter>Source Files\gf3d</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf2d_windows_common.c">
+      <Filter>Source Files\gf3d</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf2d_draw.c">
+      <Filter>Source Files\gf3d</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

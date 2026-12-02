@@ -105,9 +105,9 @@ int main(int argc,char *argv[])
     arrows[2] = 'v';
     arrows[3] = '<';
 
-    // get this working
-    window_message_buffer(5, 1000, GFC_COLOR_GREEN, FT_Normal);
-    message_new("ALT+F4 to exit");
+    // consider adding a scroll bar? if so, increase ttl again
+    window_message_buffer(5, 500, GFC_COLOR_WHITE, FT_H6);
+    message_buffer_set_latest_mode(1);
 
     // main game loop    
     while(!_done)
@@ -115,6 +115,7 @@ int main(int argc,char *argv[])
         gfc_input_update();
         gf2d_mouse_update();
         gf2d_font_update();
+        gf2d_windows_update_all();
 
         // camera updates
 
@@ -173,6 +174,7 @@ int main(int argc,char *argv[])
                 }
             }
         }
+        gf2d_windows_draw_all();
         gf2d_mouse_draw();
 
         gf3d_vgraphics_render_end();

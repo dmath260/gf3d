@@ -114,6 +114,20 @@ int message_buffer_update(Window *win,GFC_List *updateGFC_List)
     return 0;
 }
 
+int message_buffer_draw(Window *win)
+{
+    int count;
+    MessageBufferData* data;
+
+    // only draw the window if there are messages
+    if (!win || !win->data) return 1;
+    data = win->data;
+    count = gfc_list_get_count(data->messages);
+    //slog("Message count: %i", count);
+    if (count) return 0;
+    return 1;
+}
+
 Window *window_message_buffer(int count, Uint32 timeout, GFC_Color defaultColor,FontTypes font)
 {
     int i;
@@ -130,6 +144,7 @@ Window *window_message_buffer(int count, Uint32 timeout, GFC_Color defaultColor,
     }
     win->update = message_buffer_update;
     win->free_data = message_buffer_free;
+    win->draw = message_buffer_draw;
     //win->no_draw_generic = 1;
     
     data = gfc_allocate_array(sizeof(MessageBufferData),1);

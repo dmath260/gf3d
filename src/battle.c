@@ -3,6 +3,8 @@
 
 #include "gfc_config_def.h"
 
+#include "gf2d_message_buffer.h"
+
 #include "battle.h"
 #include "turn.h"
 
@@ -305,9 +307,9 @@ float battle_type_matchup(BattleMove* move, Entity* target)
 	type1 = battle_manager.typeChart[move->type * BT_TOTAL + target->type1];
 	type2 = battle_manager.typeChart[move->type * BT_TOTAL + target->type2];
 	effectiveness = type1 * type2 / 65536.0;
-	if (effectiveness <= 0.55) slog("It has little effect...");
-	else if (effectiveness <= 0.95) slog("It's not very effective...");
-	else if (effectiveness > 1.05) slog("It's super effective!");
+	if (effectiveness <= 0.55) message_new_color("It has little effect...", GFC_COLOR_GREY);
+	else if (effectiveness <= 0.95) message_new_color("It's not very effective...", GFC_COLOR_ORANGE);
+	else if (effectiveness > 1.05) message_new_color("It's super effective!", GFC_COLOR_LIGHTBLUE);
 	return effectiveness;
 }
 
@@ -324,6 +326,7 @@ void battle_use_move(Entity* user, Entity* target, Uint8 moveIndex)
 	Sint16 finalDamage;
 	Entity* statTarget;
 	const char* str;
+	GFC_Color colorModUser;
 	if (!user || moveIndex > 3)
 	{
 		slog("The move failed!");
@@ -336,15 +339,19 @@ void battle_use_move(Entity* user, Entity* target, Uint8 moveIndex)
 		slog("The move failed!");
 		return;
 	}
-	slog("%s used %s!", user->name, move->name);
+
+	if (user == player_get_the()) colorModUser = GFC_COLOR_YELLOW;
+	else if (!user->team) colorModUser = GFC_COLOR_GREEN;
+	else colorModUser = GFC_COLOR_RED;
+	message_printf_color(colorModUser, "%s used %s!", user->name, move->name);
 	if ((move->target == BTG_ENEMY || move->target == BTG_ALL) && (!target || target->team >= 2))
 	{
-		slog("The move failed!");
+		message_new("The move failed!");
 		return;
 	}
 	if (move->target == BTG_ENEMY && target->team == user->team)
 	{
-		slog("The move failed!");
+		message_new("The move failed!");
 		return;
 	}
 	acc = move->accuracy * battle_get_stat_mod(user, BS_ACCURACY);
@@ -372,7 +379,7 @@ void battle_use_move(Entity* user, Entity* target, Uint8 moveIndex)
 			if (user->team) mult *= 0.75;
 			if (gfc_random() * 100.0 < move->criticalHitRate)
 			{
-				slog("A critical hit!");
+				message_new_color("A critical hit!", GFC_COLOR_BLUE);
 				mult *= 1.5;
 			}
 			if (move->type == target->type1 || move->type == target->type2) mult *= 1.5;
@@ -388,46 +395,46 @@ void battle_use_move(Entity* user, Entity* target, Uint8 moveIndex)
 
 			if (finalDamage > 0)
 			{
-				slog("%s took %i damage!", target->name, finalDamage);
+				message_printf_color(colorModUser, "%s took %i damage!", target->name, finalDamage);
 				target->hp -= finalDamage;
 				if (target->hp <= 0)
 				{
-					if (target->team) slog("%s was defeated!", target->name);
-					else slog("Oh no! %s was defeated!", target->name);
+					if (target->team) message_printf_color(colorModUser, "%s was defeated!", target->name);
+					else message_printf_color(colorModUser, "Oh no! %s was defeated!", target->name);
 					entity_free(target);
 					return;
 				}
 			}
-			else slog("The move failed!");
+			else message_new("The move failed!");
 		}
 
 		if (move->statChanges)
 		{
-			statTarget = BTG_ERROR;
+			statTarget = NULL;
 			if (move->statChanges->target == BTG_USER) statTarget = user;
 			else if (move->statChanges->target == BTG_ENEMY) statTarget = target;
-			if (statTarget != BTG_ERROR)
+			if (statTarget != NULL)
 			{
 				str = battle_enum_to_stat(move->statChanges->stat);
 				if (statTarget->statChanges[move->statChanges->stat] + move->statChanges->statChange > 20)
 				{
 					if (move->statChanges->statChange > 0)
-						slog("%s's %s cannot go any higher!", statTarget->name, str);
-					else slog("%s's %s cannot go any lower!", statTarget->name, str);
+						message_printf_color(colorModUser, "%s's %s cannot go any higher!", statTarget->name, str);
+					else message_printf_color(colorModUser, "%s's %s cannot go any lower!", statTarget->name, str);
 				}
 				else
 				{
 					statTarget->statChanges[move->statChanges->stat] += move->statChanges->statChange;
 					if (move->statChanges->statChange > 0)
-						slog("%s's %s rose slightly!", statTarget->name, str);
-					else slog("%s's %s fell slightly!", statTarget->name, str);
+						message_printf_color(colorModUser, "%s's %s rose slightly!", statTarget->name, str);
+					else message_printf_color(colorModUser, "%s's %s fell slightly!", statTarget->name, str);
 				}
 			}
 		}
 	}
 	else
 	{
-		slog("The move missed %s!", target->name);
+		message_printf_color(colorModUser, "The move missed %s!", target->name);
 	}
 }
 

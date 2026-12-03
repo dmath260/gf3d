@@ -106,7 +106,7 @@ int main(int argc,char *argv[])
     arrows[3] = '<';
 
     // consider adding a scroll bar? if so, increase ttl again
-    window_message_buffer(5, 500, GFC_COLOR_WHITE, FT_H6);
+    window_message_buffer(10, 1000, GFC_COLOR_WHITE, FT_H6);
     message_buffer_set_latest_mode(1);
 
     // main game loop    

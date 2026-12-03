@@ -7,6 +7,7 @@
 
 #include "battle.h"
 #include "turn.h"
+#include "player.h"
 
 typedef struct
 {
@@ -340,6 +341,7 @@ void battle_use_move(Entity* user, Entity* target, Uint8 moveIndex)
 		return;
 	}
 
+	slog("%p, %p", user, player_get_the());
 	if (user == player_get_the()) colorModUser = GFC_COLOR_YELLOW;
 	else if (!user->team) colorModUser = GFC_COLOR_GREEN;
 	else colorModUser = GFC_COLOR_RED;

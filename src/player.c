@@ -139,6 +139,7 @@ int player_think(Entity* self)
 			slog("Not enough PP to use %s", self->moves[idx_new]->name);
 			return 0;
 		}
+		slog("%p, %p", self, thePlayer);
 		battle_use_move(self, target, idx_new);
 		return 1;
 	}

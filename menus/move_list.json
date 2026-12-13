@@ -1,0 +1,168 @@
+{
+  "window": {
+    "color": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "dimensions": [
+      0,
+      0,
+      510,
+      320
+    ],
+    "justify": "center",
+    "align": "middle",
+    "elements": [
+      {
+        "type": "list",
+        "name": "list",
+        "id": 0,
+        "bounds": [
+          0,
+          10,
+          1,
+          1
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "style": "vertical",
+        "item_size": [
+          100,
+          36
+        ],
+        "elements": [
+          {
+            "type": "label",
+            "id": 1,
+            "bounds": [
+              212,
+              0,
+              1,
+              40
+            ],
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "text": "?'s Moves",
+            "justify": "center",
+            "align": "top",
+            "style": "H1"
+          },
+          {
+            "type": "list",
+            "name": "moves",
+            "id": 50,
+            "bounds": [
+              180,
+              10,
+              160,
+              1
+            ],
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "style": "vertical",
+            "item_size": [
+              1,
+              64
+            ],
+            "elements": [
+              {
+                "type": "label",
+                "id": 51,
+                "bounds": [
+                  0,
+                  12,
+                  160,
+                  64
+                ],
+                "color": [
+                  255,
+                  255,
+                  255,
+                  255
+                ],
+                "text": "^",
+                "justify": "center",
+                "align": "top",
+                "style": "H5"
+              },
+              {
+                "type": "label",
+                "id": 61,
+                "bounds": [
+                  0,
+                  12,
+                  160,
+                  64
+                ],
+                "color": [
+                  255,
+                  255,
+                  255,
+                  255
+                ],
+                "text": ">",
+                "justify": "center",
+                "align": "top",
+                "style": "H5"
+              },
+              {
+                "type": "label",
+                "id": 71,
+                "bounds": [
+                  0,
+                  12,
+                  160,
+                  64
+                ],
+                "color": [
+                  255,
+                  255,
+                  255,
+                  255
+                ],
+                "text": "v",
+                "justify": "center",
+                "align": "top",
+                "style": "H5"
+              },
+              {
+                "type": "label",
+                "id": 81,
+                "bounds": [
+                  0,
+                  12,
+                  160,
+                  64
+                ],
+                "color": [
+                  255,
+                  255,
+                  255,
+                  255
+                ],
+                "text": "<",
+                "justify": "center",
+                "align": "top",
+                "style": "H5"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

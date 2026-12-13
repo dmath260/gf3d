@@ -147,8 +147,10 @@ Uint8 turn_remove(Entity* ent)
 
 void turn_reset()
 {
+	Uint8 i;
 	turn_manager.currentEnt = 0;
 	turn_manager.currentTurn = 0;
+	for (i = 0; i < turn_manager.maxEnts; i++) turn_manager.turnOrder[i] = NULL;
 }
 
 Uint8 turn_set_player(Entity* ent, Uint8 rotate)

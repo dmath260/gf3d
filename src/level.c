@@ -6,6 +6,7 @@
 #include "level.h"
 
 static Level* theLevel = NULL;
+static GFC_Vector2I tileSize = {0};
 
 Uint8 level_line_test(Level* level, GFC_Edge3D edge, GFC_Vector3D *contact)
 {
@@ -64,6 +65,8 @@ Level* level_new() {
 		slog("Failed to allocate level data");
 		return NULL;
 	}
+	tileSize.x = 56;
+	tileSize.y = 32;
 
 	// boilerplate init stuff
 	gfc_matrix4_identity(level->terrainMatrix);
@@ -150,8 +153,7 @@ Level* level_load(const char* filename)
 	level->enemyCount = enemyCount;
 
 	rows = sj_object_get_value(data, "tilemap");
-	level->tileSize.y = sj_array_count(rows);
-	if (!level->tileSize.y)
+	if (sj_array_count(rows) != tileSize.y)
 	{
 		level_free(level);
 		sj_free(json);
@@ -159,15 +161,14 @@ Level* level_load(const char* filename)
 	}
 
 	tiles = sj_array_nth(rows, 0);
-	level->tileSize.x = sj_array_count(tiles);
-	if (!level->tileSize.x)
+	if (sj_array_count(tiles) != tileSize.x)
 	{
 		level_free(level);
 		sj_free(json);
 		return NULL;
 	}
 
-	level->tileMap = gfc_allocate_array(sizeof(Uint8), level->tileSize.x * level->tileSize.y);
+	level->tileMap = gfc_allocate_array(sizeof(Uint8), tileSize.x * tileSize.y);
 	if (!level->tileMap)
 	{
 		level_free(level);
@@ -175,11 +176,11 @@ Level* level_load(const char* filename)
 		return NULL;
 	}
 
-	for (j = 0; j < level->tileSize.y; j++)
+	for (j = 0; j < tileSize.y; j++)
 	{
 		tiles = sj_array_get_nth(rows, j);
 		if (!tiles) continue;
-		for (i = 0; i < level->tileSize.x; i++)
+		for (i = 0; i < tileSize.x; i++)
 		{
 			tile = sj_array_get_nth(tiles, i);
 			if (!tile) continue;
@@ -189,7 +190,7 @@ Level* level_load(const char* filename)
 		}
 	}
 	
-	level->entityMap = gfc_allocate_array(sizeof(Entity *), level->tileSize.x * level->tileSize.y);
+	level->entityMap = gfc_allocate_array(sizeof(Entity *), tileSize.x * tileSize.y);
 	if (!level->entityMap)
 	{
 		level_free(level);
@@ -201,15 +202,15 @@ Level* level_load(const char* filename)
 		0,
 		0,
 		-20,
-		level->tileDim * level->tileSize.x,
-		level->tileDim * level->tileSize.y,
+		level->tileDim * tileSize.x,
+		level->tileDim * tileSize.y,
 		40
 	);
 
 	/*
-	for (i = 0; i < level->tileSize.x; i++)
+	for (i = 0; i < tileSize.x; i++)
 	{
-		for (j = 0; j < level->tileSize.y; j++)
+		for (j = 0; j < tileSize.y; j++)
 		{
 			slog("(%i, %i): %i", i, j, level->tileMap[level_get_tile_index(level, i, j)]);
 		}
@@ -228,6 +229,7 @@ Level* level_load(const char* filename)
 	}
 
 	level->json = json;
+	level->tileSize = tileSize;
 	theLevel = level;
 	return level;
 }
@@ -235,6 +237,11 @@ Level* level_load(const char* filename)
 Level* level_get_the()
 {
 	return theLevel;
+}
+
+GFC_Vector2I level_get_tile_size()
+{
+	return tileSize;
 }
 
 void level_free(Level* level)
@@ -251,6 +258,7 @@ void level_free(Level* level)
 	free(level->entityMap);
 	free(level->enemyList);
 	free(level);
+	theLevel = NULL;
 }
 
 void level_draw(Level* level)
@@ -261,9 +269,9 @@ void level_draw(Level* level)
 	gfc_matrix4_identity(id);
 	model_queue_render_sky(level->sky, id, GFC_COLOR_WHITE);
 	model_queue_render(level->terrain, level->terrainMatrix, GFC_COLOR_WHITE);
-	for (i = -8; i < level->tileSize.x + 8; i++)
+	for (i = -8; i < tileSize.x + 8; i++)
 	{
-		for (j = -5; j < level->tileSize.y + 5; j++)
+		for (j = -5; j < tileSize.y + 5; j++)
 		{
 			gfc_matrix4_from_vectors(
 				id,
@@ -299,15 +307,15 @@ void level_draw(Level* level)
 Sint32 level_get_tile_index(Level *level, Uint16 x, Uint16 y)
 {
 	if (!level || !level->tileMap) return -1;
-	if (x >= level->tileSize.x || y >= level->tileSize.y) return -1;
-	return ((y * level->tileSize.x) + x);
+	if (x >= tileSize.x || y >= tileSize.y) return -1;
+	return ((y * tileSize.x) + x);
 }
 
 GFC_Vector2D level_coords_to_tile(Level *level, GFC_Vector3D pos)
 {
 	if (!level || !level->tileMap) return gfc_vector2d(-1,-1);
-	if (pos.x >= level->tileSize.x * level->tileDim) return gfc_vector2d(-1, -1);
-	if (pos.y >= level->tileSize.y * level->tileDim) return gfc_vector2d(-1, -1);
+	if (pos.x >= tileSize.x * level->tileDim) return gfc_vector2d(-1, -1);
+	if (pos.y >= tileSize.y * level->tileDim) return gfc_vector2d(-1, -1);
 	return gfc_vector2d(floor(pos.x / level->tileDim), floor(pos.y / level->tileDim));
 }
 
@@ -341,7 +349,7 @@ GFC_Rect level_get_room_bounds(Level* level, GFC_Vector3D pos)
 		bounds.x = d;
 		idx--;
 	}
-	for (d = pos_tile.x + 1; d < level->tileSize.x; d++)
+	for (d = pos_tile.x + 1; d < tileSize.x; d++)
 	{
 		if (level->tileMap[idx + 1] != r) break;
 		bounds.w = d;
@@ -349,15 +357,15 @@ GFC_Rect level_get_room_bounds(Level* level, GFC_Vector3D pos)
 	}
 	for (d = pos_tile.y - 1; d >= 0; d--)
 	{
-		if (level->tileMap[idx - level->tileSize.x] != r) break;
+		if (level->tileMap[idx - tileSize.x] != r) break;
 		bounds.y = d;
-		idx -= level->tileSize.x;
+		idx -= tileSize.x;
 	}
-	for (d = pos_tile.y + 1; d < level->tileSize.y; d++)
+	for (d = pos_tile.y + 1; d < tileSize.y; d++)
 	{
-		if (level->tileMap[idx + level->tileSize.x] != r) break;
+		if (level->tileMap[idx + tileSize.x] != r) break;
 		bounds.h = d;
-		idx += level->tileSize.x;
+		idx += tileSize.x;
 	}
 	return bounds;
 }

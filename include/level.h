@@ -46,6 +46,8 @@ Level* level_load(const char* filename);
 
 Level* level_get_the();
 
+GFC_Vector2I level_get_tile_size();
+
 void level_free(Level* level);
 
 void level_draw(Level* level);

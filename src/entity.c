@@ -191,6 +191,16 @@ void entity_system_draw()
 	}
 }
 
+void entity_reset_all()
+{
+	int i;
+	if (!entity_manager.entityList) return;
+	for (i = 0; i < entity_manager.maxEnts; i++)
+	{
+		entity_free(&entity_manager.entityList[i]);
+	}
+}
+
 void entity_close()
 {
 	int i;

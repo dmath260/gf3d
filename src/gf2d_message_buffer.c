@@ -34,7 +34,6 @@ typedef struct
 
 static Window *MessageWindow = NULL; // WE ARE A SINGLETON
 
-
 int message_buffer_free(Window *win)
 {
     int count,i;
@@ -58,6 +57,12 @@ int message_buffer_free(Window *win)
     gfc_list_delete(data->messages);
     MessageWindow = NULL;
     return 0;
+}
+
+int message_buffer_free_external()
+{
+    if (!MessageWindow) return 0;
+    gf2d_window_free(MessageWindow);
 }
 
 int message_buffer_update(Window *win,GFC_List *updateGFC_List)

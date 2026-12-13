@@ -3,7 +3,7 @@
     "sky": "models/sky.model",
     "tile": "models/tile.model",
     "wall": "models/wall.model",
-    "_music": "sounds/music/sound_00.wav",
+    "music": "sounds/music/sanctuary.ogg",
     "bounds": {
       "m": [ 0, 0, -20 ],
       "s": [ 896, 512, 40 ]

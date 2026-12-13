@@ -88,4 +88,9 @@ int entity_move_check(Entity* self, GFC_Vector3D offset);
 */
 void entity_system_draw();
 
+/**
+* @brief deletes all existing entities, but does not free the entity list
+*/
+void entity_reset_all();
+
 #endif

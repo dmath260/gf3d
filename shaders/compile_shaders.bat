@@ -8,3 +8,11 @@ glslangValidator.exe -V sky.frag -o sky_frag.spv
 glslangValidator.exe -V sky.vert -o sky_vert.spv
 
 glslangValidator.exe -V high.frag -o high_frag.spv
+
+glslangValidator.exe -V default.frag -o frag.spv
+glslangValidator.exe -V default.vert -o vert.spv
+
+glslangValidator.exe -V default_alpha.frag -o frag_alpha.spv
+
+glslangValidator.exe -V particle.frag -o particle_frag.spv
+glslangValidator.exe -V particle.vert -o particle_vert.spv

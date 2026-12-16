@@ -8,44 +8,6 @@
 static Level* theLevel = NULL;
 static GFC_Vector2I tileSize = {0};
 
-Uint8 level_line_test(Level* level, GFC_Edge3D edge, GFC_Vector3D *contact)
-{
-	MeshPrimitive* prim;
-	GFC_Triangle3D t;
-	int i, c, j;
-	GFC_Vector3D out = { -1 };
-
-	if (!level || !level->terrain || !level->terrain->mesh)
-	{
-		slog("No level data");
-		return 0;
-	}
-
-	c = gfc_list_count(level->terrain->mesh->primitives);
-	for (i = 0; i < c; i++)
-	{
-		prim = gfc_list_nth(level->terrain->mesh->primitives, i);
-		if (!prim || !prim->objData)
-		{
-			slog("Primitive or its data is NULL");
-			continue;
-		}
-		for (j = 0; j < prim->objData->face_count; j++)
-		{
-			t.a = prim->objData->faceVertices[prim->objData->outFace[j].verts[0]].vertex;
-			t.b = prim->objData->faceVertices[prim->objData->outFace[j].verts[1]].vertex;
-			t.c = prim->objData->faceVertices[prim->objData->outFace[j].verts[2]].vertex;
-			if (gfc_triangle_edge_test(edge, t, &out))
-			{
-				if (contact) *contact = out;
-				return 1;
-			}
-		}
-	}
-
-	return 0;
-}
-
 Uint8 level_bounds_check(Level* level, GFC_Box aabb)
 {
 	if (!level) return 0;
@@ -267,8 +229,8 @@ void level_draw(Level* level)
 	GFC_Matrix4 id;
 	if (!level) return;
 	gfc_matrix4_identity(id);
-	model_queue_render_sky(level->sky, id, GFC_COLOR_WHITE);
-	model_queue_render(level->terrain, level->terrainMatrix, GFC_COLOR_WHITE);
+	model_draw_sky(level->sky, id, GFC_COLOR_WHITE);
+	model_draw(level->terrain, level->terrainMatrix, GFC_COLOR_WHITE, NULL, 0, 0, GFC_COLOR_WHITE);
 	for (i = -8; i < tileSize.x + 8; i++)
 	{
 		for (j = -5; j < tileSize.y + 5; j++)
@@ -283,7 +245,7 @@ void level_draw(Level* level)
 				gfc_vector3d(0, 0, 0),
 				gfc_vector3d(1, 1, 1)
 			);
-			model_queue_render(level->tile, id, GFC_COLOR_WHITE);
+			model_draw(level->tile, id, GFC_COLOR_WHITE, NULL, 0, 0, GFC_COLOR_WHITE);
 
 			if ((i < 0 || j < 0 || level_get_tile_index(level, i, j) == -1) ||
 				!level->tileMap[level_get_tile_index(level, i, j)])
@@ -298,7 +260,7 @@ void level_draw(Level* level)
 					gfc_vector3d(0, 0, 0),
 					gfc_vector3d(1, 1, 1)
 				);
-				model_queue_render(level->wall, id, GFC_COLOR_WHITE);
+				model_draw(level->wall, id, GFC_COLOR_WHITE, NULL, 0, 0, GFC_COLOR_WHITE);
 			}
 		}
 	}

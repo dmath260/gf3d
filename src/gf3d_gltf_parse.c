@@ -402,7 +402,7 @@ Model *gf3d_gltf_parse_model(const char *filename)
         slog("GLTF file '%s' Failed to load",filename);
         return NULL;
     }
-    model = gf3d_model_new();
+    model = model_new();
     if (!model)
     {
         gf3d_gltf_free(gltf);

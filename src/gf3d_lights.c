@@ -264,7 +264,7 @@ void gf3d_light_draw(GF3D_Light *light)
         gfc_vector3d_copy(dir,light->direction);
         gfc_vector3d_set_magnitude(&dir,size * 5);
         gfc_vector3d_add(dir,dir,light->position);
-        gf3d_draw_edge_3d(
+        draw_3d_edge_3d(
         gfc_edge3d_from_vectors(gfc_vector4dxyz(light->position),dir),
         gfc_vector3d(0,0,0),gfc_vector3d(0,0,0),gfc_vector3d(1,1,1),0.01 * size,gfc_color_from_vector4f(light->color));
     }

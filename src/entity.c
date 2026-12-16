@@ -165,7 +165,7 @@ void entity_draw(Entity* ent)
 		if (ent->draw(ent) == 1) return;
 	}
 	gfc_matrix4_from_vectors(ent->mat, ent->position, ent->rotation, ent->scale);
-	model_queue_render(ent->model, ent->mat, ent->colorMod);
+	model_draw(ent->model, ent->mat, ent->colorMod, NULL, 0, 0, GFC_COLOR_WHITE);
 	aabb = ent->bounds;
 	aabb.x *= ent->scale.x;
 	aabb.y *= ent->scale.y;
@@ -177,7 +177,7 @@ void entity_draw(Entity* ent)
 	if (ent == player_get_the()) colorMod = GFC_COLOR_YELLOW;
 	else if (!ent->team) colorMod = GFC_COLOR_GREEN;
 	else colorMod = GFC_COLOR_RED;
-	draw_3d_cube(aabb, colorMod);
+	draw_3d_cube(aabb, gfc_vector3d(0,0,0), gfc_vector3d(0,0,0), gfc_vector3d(1,1,1), colorMod);
 }
 
 void entity_system_draw()

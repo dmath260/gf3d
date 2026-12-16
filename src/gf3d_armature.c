@@ -859,7 +859,7 @@ void gf3d_armature_posebone_draw(BonePose3D *pose)
     gfc_vector3d_scale(edge.a,edge.a,100);
     gfc_vector3d_scale(edge.b,edge.b,100);
     
-    gf3d_draw_edge_3d(edge,position,rotation,scale,1,GFC_COLOR_LIGHTCYAN);
+    draw_3d_edge_3d(edge,position,rotation,scale,1,GFC_COLOR_LIGHTCYAN);
 }
 
 void gf3d_armature_draw_bone_poses(Armature3D *arm,Uint32 frame)
@@ -900,7 +900,7 @@ void gf3d_armature_bone_draw(Bone3D *bone)
     gfc_vector3d_scale(edge.a,edge.a,100);
     gfc_vector3d_scale(edge.b,edge.b,100);
     
-    gf3d_draw_edge_3d(edge,position,rotation,scale,1,GFC_COLOR_LIGHTORANGE);
+    draw_3d_edge_3d(edge,position,rotation,scale,1,GFC_COLOR_LIGHTORANGE);
 }
 
 void gf3d_armature_draw_bones(Armature3D *arm)

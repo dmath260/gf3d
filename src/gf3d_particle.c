@@ -83,7 +83,7 @@ void gf3d_particle_manager_init(Uint32 max_particles)
         VK_INDEX_TYPE_UINT16
     );
     if(__DEBUG)slog("particle manager initiliazed");
-    gf3d_particle_manager.defaultTexture = gf3d_texture_load("images/effects/flare.png");
+    gf3d_particle_manager.defaultTexture = gf3d_texture_load("images/flare.png");
     atexit(gf3d_particles_manager_close);
 }
 

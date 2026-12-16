@@ -315,6 +315,18 @@
     <ClInclude Include="..\include\pmd_ui.h">
       <Filter>Header Files\pmd</Filter>
     </ClInclude>
+    <ClInclude Include="..\include\gf3d_armature.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\gf3d_lights.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\gf3d_particle.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\gf3d_materials.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\gfc\simple_logger\src\simple_logger.c">
@@ -544,6 +556,21 @@
     </ClCompile>
     <ClCompile Include="..\src\pmd_ui.c">
       <Filter>Source Files\pmd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf3d_armature.c">
+      <Filter>Source Files\gf3d</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf3d_lights.c">
+      <Filter>Source Files\gf3d</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf3d_particle.c">
+      <Filter>Source Files\gf3d</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf3d_materials.c">
+      <Filter>Source Files\gf3d</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf3d_camera.c">
+      <Filter>Source Files\gf3d</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

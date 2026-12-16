@@ -31,8 +31,6 @@ typedef struct
 	Uint8 enemyCount;
 }Level;
 
-Uint8 level_line_test(Level* level, GFC_Edge3D edge, GFC_Vector3D* contact);
-
 /**
 * @brief check if the bounding box provided is clipping or outside the level bounds
 * @param level the level to compare

@@ -161,11 +161,9 @@ PipelineDrawCall *gf3d_pipeline_draw_call_new(Pipeline *pipe)
     char *ptr;
     if (!pipe)return NULL;
     ptr = pipe->uboData;
-    //slog("%i", pipe->drawCallCount);
     if (pipe->drawCallCount >= pipe->drawCallListCount)
     {
         if (__DEBUG)slog("cannot queue up any more draw calls this frame");
-        //slog("Oops");
         return NULL;
     }
     i = pipe->drawCallCount;
@@ -754,7 +752,6 @@ void gf3d_pipeline_reset_frame(Pipeline *pipe,Uint32 frame)
     pipe->drawCallCount = 0;
     memset(pipe->drawCallList,0,sizeof(PipelineDrawCall)*pipe->drawCallListCount);//clear this out
     memset(pipe->uboData,0,pipe->uboBufferSize);
-    slog("Reset frames for pipe %s", pipe->name);
 }
 
 void gf3d_pipeline_submit_commands(Pipeline *pipe)

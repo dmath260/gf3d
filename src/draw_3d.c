@@ -10,9 +10,9 @@ typedef struct
     Model* sphere;
     Model* isphere;
     Model* icylinder;
-}GF3D_DrawManager;
+}Draw3DManager;
 
-static GF3D_DrawManager draw_3d_manager = { 0 };
+static Draw3DManager draw_3d_manager = { 0 };
 
 void draw_3d_close()
 {
@@ -66,16 +66,16 @@ void draw_3d_edge_3d(GFC_Edge3D edge, GFC_Vector3D position, GFC_Vector3D rotati
     model_draw(draw_3d_manager.icylinder, modelMat, color, NULL, 0, 0, GFC_COLOR_BLACK);
 }
 
-void draw_3d_cube(GFC_Box cube, GFC_Vector3D position, GFC_Vector3D rotation, GFC_Vector3D scale, GFC_Color color)
+void draw_3d_cube(GFC_Box cube, GFC_Color colorMod)
 {
-    GFC_Matrix4 modelMat;
-
+    GFC_Matrix4 mat;
     gfc_matrix4_from_vectors(
-        modelMat,
-        gfc_vector3d(position.x + cube.x, position.y + cube.y, position.z + cube.z),
-        rotation,
-        gfc_vector3d(scale.x * cube.w, scale.y * cube.h, scale.z * cube.d));
-    model_draw(draw_3d_manager.cube, modelMat, gfc_color(0, 0, 0, 0), NULL, 0, 1, color);
+        mat,
+        gfc_vector3d(cube.x + cube.w * 0.5, cube.y + cube.h * 0.5, cube.z + cube.d * 0.5),
+        gfc_vector3d(0, 0, 0),
+        gfc_vector3d(cube.w, cube.h, cube.d)
+    );
+    model_draw(draw_3d_manager.cube, mat, gfc_color(0, 0, 0, 0), NULL, 0, 1, colorMod);
 }
 
 void draw_3d_cube_wireframe(GFC_Box cube, GFC_Vector3D position, GFC_Vector3D rotation, GFC_Vector3D scale, GFC_Color color)

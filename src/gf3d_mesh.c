@@ -420,7 +420,6 @@ void gf3d_mesh_queue_render(Mesh* mesh, Pipeline* pipe, void* uboData, Texture* 
     {
         primitive = gfc_list_get_nth(mesh->primitives, i);
         if (!primitive)continue;
-        //slog("Rendering mesh %s", mesh->filename);
         gf3d_pipeline_queue_render(
             pipe,
             primitive->vertexBuffer,
@@ -428,6 +427,32 @@ void gf3d_mesh_queue_render(Mesh* mesh, Pipeline* pipe, void* uboData, Texture* 
             primitive->faceBuffer,
             uboData,
             texture);
+    }
+}
+
+void gf3d_mesh_queue_render_multi(Mesh* mesh, Pipeline* pipe, void* uboData, Texture** textures, Uint32 textureCount, Texture* backup)
+{
+    int i, c;
+    MeshPrimitive* primitive;
+    Texture* tex;
+    if ((!mesh) || (!pipe) || (!uboData))return;
+    c = gfc_list_get_count(mesh->primitives);
+    for (i = 0; i < c; i++)
+    {
+        primitive = gfc_list_get_nth(mesh->primitives, i);
+        if (!primitive)continue;
+        tex = backup;
+        if ((textures) && (i < textureCount) && (i < textureCount) && (textures[i]))
+        {
+            tex = textures[i];
+        }
+        gf3d_pipeline_queue_render(
+            pipe,
+            primitive->vertexBuffer,
+            primitive->faceCount * 3,
+            primitive->faceBuffer,
+            uboData,
+            tex);
     }
 }
 
@@ -662,9 +687,64 @@ Mesh* gf3d_mesh_load_obj(const char* filename)
     }
     gfc_line_cpy(mesh->filename, filename);
 
-    primitive = gf3d_mesh_primitive_new();
-    primitive->objData = obj;
-    gf3d_mesh_create_vertex_buffer_from_vertices(primitive);
+    if ((obj->material_count > 1) && (obj->faceMaterialIndices != NULL))
+    {
+        Uint32 mat, i, f, vert, faceIdx, matFaceCount;
+        int vertexIndex, normalIndex, texelIndex;
+        for (mat = 0; mat != obj->material_count; mat++)
+        {
+            matFaceCount = 0;
+            for (i = 0; i != obj->face_count; i++)
+            {
+                if (obj->faceMaterialIndices[i] == mat) matFaceCount++;
+            }
+            if (matFaceCount == 0) continue;
+
+            primitive = gf3d_mesh_primitive_new();
+            if (!primitive) continue;
+
+            primitive->objData = (ObjData*)gfc_allocate_array(sizeof(ObjData), 1);
+            primitive->objData->face_count = matFaceCount;
+            primitive->objData->face_vert_count = matFaceCount * 3;
+            primitive->objData->faceVertices = (Vertex*)gfc_allocate_array(sizeof(Vertex), primitive->objData->face_vert_count);
+            primitive->objData->outFace = (Face*)gfc_allocate_array(sizeof(Face), primitive->objData->face_count);
+            memcpy(&primitive->objData->bounds, &obj->bounds, sizeof(GFC_Box));
+
+            vert = 0;
+            faceIdx = 0;
+            for (i = 0; i != obj->face_count; i++)
+            {
+                if (obj->faceMaterialIndices[i] != mat) continue;
+                for (f = 0; f != 3; f++, vert++)
+                {
+                    vertexIndex = obj->faceVerts[i].verts[f];
+                    gfc_vector3d_copy(primitive->objData->faceVertices[vert].vertex, obj->vertices[vertexIndex]);
+                    if (obj->faceNormals)
+                    {
+                        normalIndex = obj->faceNormals[i].verts[f];
+                        gfc_vector3d_copy(primitive->objData->faceVertices[vert].normal, obj->normals[normalIndex]);
+                    }
+                    if (obj->faceTexels)
+                    {
+                        texelIndex = obj->faceTexels[i].verts[f];
+                        gfc_vector2d_copy(primitive->objData->faceVertices[vert].texel, obj->texels[texelIndex]);
+                    }
+                    primitive->objData->outFace[faceIdx].verts[f] = vert;
+                }
+                faceIdx++;
+            }
+            gf3d_mesh_create_vertex_buffer_from_vertices(primitive);
+            gfc_list_append(mesh->primitives, primitive);
+        }
+        gf3d_obj_free(obj);
+    }
+    else
+    {
+        primitive = gf3d_mesh_primitive_new();
+        primitive->objData = obj;
+        gf3d_mesh_create_vertex_buffer_from_vertices(primitive);
+        gfc_list_append(mesh->primitives, primitive);
+    }
 
     gfc_list_append(mesh->primitives, primitive);
     memcpy(&mesh->bounds, &obj->bounds, sizeof(GFC_Box));//TODO: this isn't right
@@ -687,7 +767,6 @@ MeshUBO gf3d_mesh_get_ubo(
     gfc_vector4d_copy(modelUBO.color, color);
 
     modelUBO.camera = gfc_vector3dw(gf3d_camera_get_position(), 1.0);
-    modelUBO.viewportSize = gf3d_vgraphics_get_view_extent_as_vector2d();
     return modelUBO;
 }
 

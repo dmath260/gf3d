@@ -200,6 +200,16 @@ Model* model_copy(Model* in)
         out->texture = in->texture;       //if set, use this material when sending draw calls
         out->texture->_refcount++;
     }
+    if ((in->textures) && (in->textureCount > 0))
+    {
+        out->textureCount = in->textureCount;
+        out->textures = gfc_allocate_array(sizeof(Texture*), in->textureCount);
+        for (i = 0; i < in->textureCount; i++)
+        {
+            out->textures[i] = in->textures[i];
+            if (out->textures[i]) out->textures[i]->_refcount++;
+        }
+    }
     if (in->normalMap)
     {
         out->normalMap = in->normalMap;       //if set, use this material when sending draw calls
@@ -254,7 +264,7 @@ Model* model_load_from_config(SJson* json, const char* filename)
 {
     int i, c;
     Mesh* mesh;
-    SJson* array, * item;
+    SJson* array, * item, * textures;
     Model* model;
     const char* modelFile;
     const char* textureFile;
@@ -370,6 +380,32 @@ Model* model_load_from_config(SJson* json, const char* filename)
         }
     }
 
+    textures = sj_object_get_value(json, "textures");
+    if (textures)
+    {
+        c = sj_array_get_count(textures);
+        if (c > 0)
+        {
+            model->textureCount = c;
+            model->textures = gfc_allocate_array(sizeof(Texture*), c);
+            for (i = 0; i < c; i++)
+            {
+                textureFile = sj_get_string_value(sj_array_get_nth(textures, i));
+                if (textureFile)
+                {
+                    model->textures[i] = gf3d_texture_load(textureFile);
+                }
+                if (!model->textures[i])
+                {
+                    model->textures[i] = model_manager.defaultTexture;
+                    model_manager.defaultTexture->_refcount++;
+                }
+            }
+            model->texture = model->textures[0];
+            model->texture->_refcount++;
+        }
+    }
+
     textureFile = sj_get_string_value(sj_object_get_value(json, "normalMap"));
     if (textureFile)
     {
@@ -379,6 +415,7 @@ Model* model_load_from_config(SJson* json, const char* filename)
     textureFile = sj_get_string_value(sj_object_get_value(json, "texture"));
     if (textureFile)
     {
+        if (model->texture) gf3d_texture_free(model->texture);
         model->texture = gf3d_texture_load(textureFile);
     }
     return model;
@@ -408,6 +445,14 @@ void model_delete(Model* model)
     gf3d_material_free(model->material);
     gfc_action_list_free(model->action_list);
     gfc_list_delete(model->mesh_list);
+    if (model->textures)
+    {
+        for (i = 0; i < model->textureCount; i++)
+        {
+            gf3d_texture_free(model->textures[i]);
+        }
+        free(model->textures);
+    }
     gf3d_texture_free(model->texture);
     gf3d_armature_free(model->armature);
     memset(model, 0, sizeof(Model));
@@ -776,6 +821,18 @@ void model_draw_armature_frame(
     {
         memcpy(&uboData.lights, lighting, sizeof(LightUBO));
     }
+    else
+    {
+        uboData.lights = gf3d_light_get_global_lights_ubo();
+        if (uboData.lights.flags.x == 0)
+        {
+            uboData.lights.lights[0].color = gfc_vector4d(1, 1, 1, 1);
+            uboData.lights.lights[0].direction = gfc_vector4d(0, 0, -1, 1);
+            uboData.lights.lights[0].ambientCoefficient = 1.0f;
+            uboData.lights.lights[0].brightness = 1.0f;
+            uboData.lights.flags.x = 1.0f;
+        }
+    }
 
     if (model->material)
     {
@@ -798,13 +855,15 @@ void model_draw_armature_frame(
     // queue up a render for batch rendering
     if ((uboData.material.diffuse.w * uboData.material.transparency) >= 1.0)
     {
-        //if the global transparency values are set, then no need to draw opaque
-        gf3d_mesh_queue_render(mesh, model_manager.pipe, &uboData, texture);
+        gf3d_mesh_queue_render_multi(mesh, model_manager.pipe, &uboData, model->textures, model->textureCount, texture);
     }
-    //queue up the translucent pass, we can't skip this one because there MIGHT be transparency in the skins
-    uboData.flags.y = 1.0;//setup the pipeline to know
-    //gf3d_mesh_queue_render(mesh, gf3d_mesh_get_alpha_pipeline(), &uboData, texture);
-    uboData.flags.y = 0;
+    else
+    {
+        uboData.flags.y = 1.0;
+        gf3d_mesh_queue_render_multi(mesh, gf3d_mesh_get_alpha_pipeline(), &uboData, model->textures, model->textureCount, texture);
+        uboData.flags.y = 0;
+    }
+
     if (useHighlight)
     {
         if (armature)
@@ -812,7 +871,7 @@ void model_draw_armature_frame(
             uboData.flags.x = 1;
         }
         uboData.mesh.color = gfc_color_to_vector4f(highlightColor);
-        gf3d_mesh_queue_render(mesh, gf3d_mesh_get_highlight_pipeline(), &uboData, texture);
+        gf3d_mesh_queue_render_multi(mesh, gf3d_mesh_get_highlight_pipeline(), &uboData, model->textures, model->textureCount, texture);
     }
 }
 
@@ -834,7 +893,7 @@ void model_draw_sky(Model* model, GFC_Matrix4 modelMat, GFC_Color color)
     // queue up a render for batch rendering
     mesh = gfc_list_get_nth(model->mesh_list, 0);
 
-    gf3d_mesh_queue_render(mesh, gf3d_mesh_get_sky_pipeline(), &uboData, texture);
+    gf3d_mesh_queue_render_multi(mesh, gf3d_mesh_get_sky_pipeline(), &uboData, model->textures, model->textureCount, texture);
 }
 
 /*eol@eof*/

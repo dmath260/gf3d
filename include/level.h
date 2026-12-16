@@ -19,6 +19,8 @@ typedef struct
 	Uint8 tileDim;
 	Model* wall;
 	GFC_TextLine wallFile;
+	Model* bakedTiles;
+	Model* bakedWalls;
 	Uint8 lightRange;
 	GFC_Box bounds; //don't let anything leave this
 	Mix_Music* backgroundMusic;

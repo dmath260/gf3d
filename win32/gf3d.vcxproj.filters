@@ -79,6 +79,9 @@
     <Filter Include="Resource Files\Menus">
       <UniqueIdentifier>{68852d89-65ed-4c8d-ab36-f39b3812cbac}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Resource Files\Shaders\Highlight">
+      <UniqueIdentifier>{3f022856-6609-4878-bcfa-f9ea5a045cae}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\gfc\simple_logger\include\simple_logger.h">
@@ -604,9 +607,6 @@
     <None Include="..\config\highlight_pipeline.cfg">
       <Filter>Resource Files\Pipelines</Filter>
     </None>
-    <None Include="..\shaders\high.frag">
-      <Filter>Resource Files\Shaders</Filter>
-    </None>
     <None Include="..\config\input.cfg">
       <Filter>Resource Files\Configs</Filter>
     </None>
@@ -723,6 +723,12 @@
     </None>
     <None Include="..\menus\move_list.json">
       <Filter>Resource Files\Menus</Filter>
+    </None>
+    <None Include="..\shaders\highlight.frag">
+      <Filter>Resource Files\Shaders\Highlight</Filter>
+    </None>
+    <None Include="..\shaders\highlight.vert">
+      <Filter>Resource Files\Shaders\Highlight</Filter>
     </None>
   </ItemGroup>
 </Project>

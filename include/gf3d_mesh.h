@@ -25,8 +25,6 @@ typedef struct
     GFC_Matrix4     proj;
     GFC_Vector4D    color;
     GFC_Vector4D    camera;
-    GFC_Vector2D    viewportSize;
-    GFC_Vector2D    padding;
 }MeshUBO;
 
 typedef struct
@@ -177,6 +175,7 @@ VkCommandBuffer gf3d_mesh_get_sky_command_buffer();
  */
 void gf3d_mesh_queue_render(Mesh* mesh, Pipeline* pipe, void* uboData, Texture* texture);
 
+void gf3d_mesh_queue_render_multi(Mesh* mesh, Pipeline* pipe, void* uboData, Texture** textures, Uint32 textureCount, Texture* backup);
 
 /**
  * @brief adds a mesh to the render pass rendered as an outline highlight

@@ -30,16 +30,6 @@ void draw_3d_edge_3d(GFC_Edge3D edge, GFC_Vector3D position, GFC_Vector3D rotati
  * @param scale how much to scale the cube.  The size of the cube is also a factor
  * @param color the color to draw with
  */
-void draw_3d_cube(GFC_Box cube, GFC_Vector3D position, GFC_Vector3D rotation, GFC_Vector3D scale, GFC_Color color);
-
-/**
- * @brief draw a cube outline with the given orientation, centered on position
- * @param cube the cube dimensions to draw.  (x,y,and z are offsets from center)
- * @param position where to move the cube center
- * @param rotation how to rotation the cube about its center
- * @param scale how much to scale the cube.  The size of the cube is also a factor
- * @param color the color to draw with
- */
 void draw_3d_cube_wireframe(GFC_Box cube, GFC_Vector3D position, GFC_Vector3D rotation, GFC_Vector3D scale, GFC_Color color);
 
 /**

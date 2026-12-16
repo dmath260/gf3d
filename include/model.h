@@ -60,6 +60,8 @@ typedef struct
     Uint8               mesh_as_frame;  //if true, this model is animated as a sequence of meshes
     GF3D_Material* material;       //if set, use this material when sending draw calls
     Texture* texture;
+    Texture** textures;       //per-primitive textures
+    Uint32              textureCount;
     Texture* normalMap;
     Armature3D* armature;
     GFC_Box             bounds;         //copied from the mesh
@@ -86,8 +88,6 @@ typedef struct
 /**
  * @brief setup the model manager
  * @param max_models the maximum number of models that can be held in memory
- * @param chain_length how many swap chains are supported
- * @param device the logical device to use
  */
 void model_manager_init(Uint32 max_models);
 
@@ -158,7 +158,7 @@ void model_move(Model* in, GFC_Vector3D offset, GFC_Vector3D rotation);
 void model_draw(
     Model* model,
     GFC_Matrix4 modelMat,
-    GFC_Color   colorMod,//TODO pass a material instead
+    GFC_Color   colorMod,
     LightUBO* lighting,
     Uint32      frame,
     Uint8       useHighlight,
@@ -182,7 +182,6 @@ void model_armature_draw(
     Uint32 frame,
     Uint8       useHighlight,
     GFC_Color   highlightColor);
-
 
 /**
  * @brief queue up a model for rendering, specifying one mesh in the model (this can be for animation, or sub-meshes)
@@ -264,7 +263,6 @@ void model_draw_all_meshes_armature(
     Uint8       useHighlight,
     GFC_Color   highlightColor);
 
-
 /**
  * @brief queue up a model for rendering as highlight wireframe
  * @param model the model to render
@@ -314,7 +312,6 @@ void mat_from_parent(
     GFC_Vector3D position,
     GFC_Vector3D rotation,
     GFC_Vector3D scale);
-
 
 /**
  * @brief save a modelMat to config

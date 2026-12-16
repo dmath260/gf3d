@@ -229,7 +229,8 @@
     <None Include="..\models\testitem.model" />
     <None Include="..\models\tile.model" />
     <None Include="..\models\wall.model" />
-    <None Include="..\shaders\high.frag" />
+    <None Include="..\shaders\highlight.frag" />
+    <None Include="..\shaders\highlight.vert" />
     <None Include="..\shaders\model.frag" />
     <None Include="..\shaders\model.vert" />
     <None Include="..\shaders\sky.frag" />

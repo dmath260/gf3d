@@ -4,6 +4,7 @@
 #include "gf3d_obj_load.h"
 
 #include "level.h"
+#include "player.h"
 
 static Level* theLevel = NULL;
 static GFC_Vector2I tileSize = {0};
@@ -33,6 +34,81 @@ Level* level_new() {
 	// boilerplate init stuff
 	gfc_matrix4_identity(level->terrainMatrix);
 	return level;
+}
+
+Model* level_bake_single_model(Model* src, GFC_Vector3D* offsets, Uint32 count, const char* name)
+{
+	Model* out;
+	Mesh* srcMesh, * dstMesh;
+	MeshPrimitive* srcPrim, * dstPrim;
+	Uint32 p, pCount, i, v, f, totalVerts, totalFaces, vCursor, fCursor;
+
+	if ((!src) || (!offsets) || (count == 0)) return NULL;
+	srcMesh = gfc_list_get_nth(src->mesh_list, 0);
+	if (!srcMesh) return NULL;
+
+	out = model_new();
+	if (!out) return NULL;
+	gfc_line_cpy(out->filename, name);
+
+	if (src->texture) { out->texture = src->texture; out->texture->_refcount++; }
+	if ((src->textures) && (src->textureCount > 0))
+	{
+		out->textureCount = src->textureCount;
+		out->textures = gfc_allocate_array(sizeof(Texture*), src->textureCount);
+		for (i = 0; i != src->textureCount; i++)
+		{
+			out->textures[i] = src->textures[i];
+			if (out->textures[i]) out->textures[i]->_refcount++;
+		}
+	}
+	if (src->material) { out->material = src->material; out->material->_refCount++; }
+
+	dstMesh = gf3d_mesh_new();
+	gfc_line_cpy(dstMesh->filename, name);
+	pCount = gfc_list_get_count(srcMesh->primitives);
+
+	for (p = 0; p != pCount; p++)
+	{
+		srcPrim = gfc_list_get_nth(srcMesh->primitives, p);
+		if ((!srcPrim) || (!srcPrim->objData)) continue;
+
+		totalVerts = srcPrim->objData->face_vert_count * count;
+		totalFaces = srcPrim->objData->face_count * count;
+
+		dstPrim = gf3d_mesh_primitive_new();
+		dstPrim->objData = (ObjData*)gfc_allocate_array(sizeof(ObjData), 1);
+		dstPrim->objData->face_vert_count = totalVerts;
+		dstPrim->objData->face_count = totalFaces;
+		dstPrim->objData->faceVertices = (Vertex*)gfc_allocate_array(sizeof(Vertex), totalVerts);
+		dstPrim->objData->outFace = (Face*)gfc_allocate_array(sizeof(Face), totalFaces);
+
+		vCursor = 0;
+		fCursor = 0;
+		for (i = 0; i != count; i++)
+		{
+			for (v = 0; v != srcPrim->objData->face_vert_count; v++)
+			{
+				dstPrim->objData->faceVertices[vCursor + v] = srcPrim->objData->faceVertices[v];
+				gfc_vector3d_add(
+					dstPrim->objData->faceVertices[vCursor + v].vertex,
+					dstPrim->objData->faceVertices[vCursor + v].vertex,
+					offsets[i]);
+			}
+			for (f = 0; f != srcPrim->objData->face_count; f++)
+			{
+				dstPrim->objData->outFace[fCursor + f].verts[0] = srcPrim->objData->outFace[f].verts[0] + vCursor;
+				dstPrim->objData->outFace[fCursor + f].verts[1] = srcPrim->objData->outFace[f].verts[1] + vCursor;
+				dstPrim->objData->outFace[fCursor + f].verts[2] = srcPrim->objData->outFace[f].verts[2] + vCursor;
+			}
+			vCursor += srcPrim->objData->face_vert_count;
+			fCursor += srcPrim->objData->face_count;
+		}
+		gf3d_mesh_create_vertex_buffer_from_vertices(dstPrim);
+		gfc_list_append(dstMesh->primitives, dstPrim);
+	}
+	gfc_list_append(out->mesh_list, dstMesh);
+	return out;
 }
 
 Level* level_load(const char* filename)
@@ -179,6 +255,34 @@ Level* level_load(const char* filename)
 	}
 	*/
 
+	int maxCount = (tileSize.x + 16) * (tileSize.y + 10);
+	GFC_Vector3D* tileOffsets = gfc_allocate_array(sizeof(GFC_Vector3D), maxCount);
+	GFC_Vector3D* wallOffsets = gfc_allocate_array(sizeof(GFC_Vector3D), maxCount);
+	Uint32 tileCount = 0, wallCount = 0;
+
+	for (i = -8; i != tileSize.x + 8; i++)
+	{
+		for (j = -5; j != tileSize.y + 5; j++)
+		{
+			tileOffsets[tileCount++] = gfc_vector3d(
+				level->tileDim * i + level->tileDim / 2,
+				level->tileDim * j + level->tileDim / 2,
+				-16);
+			if ((i < 0 || j < 0 || level_get_tile_index(level, i, j) == -1) ||
+				!level->tileMap[level_get_tile_index(level, i, j)])
+			{
+				wallOffsets[wallCount++] = gfc_vector3d(
+					level->tileDim * i + level->tileDim / 2,
+					level->tileDim * j + level->tileDim / 2,
+					-8);
+			}
+		}
+	}
+	level->bakedTiles = level_bake_single_model(level->tile, tileOffsets, tileCount, "baked_tiles");
+	level->bakedWalls = level_bake_single_model(level->wall, wallOffsets, wallCount, "baked_walls");
+	free(tileOffsets);
+	free(wallOffsets);
+
 	str = sj_object_get_string(data, "music");
 	if (str)
 	{
@@ -213,6 +317,8 @@ void level_free(Level* level)
 	model_free(level->terrain);
 	model_free(level->tile);
 	model_free(level->wall);
+	model_free(level->bakedTiles);
+	model_free(level->bakedWalls);
 	Mix_HaltMusic();
 	Mix_FreeMusic(level->backgroundMusic);
 	sj_free(level->json);
@@ -225,46 +331,15 @@ void level_free(Level* level)
 
 void level_draw(Level* level)
 {
-	int i, j;
 	GFC_Matrix4 id;
 	if (!level) return;
 	gfc_matrix4_identity(id);
 	model_draw_sky(level->sky, id, GFC_COLOR_WHITE);
 	model_draw(level->terrain, level->terrainMatrix, GFC_COLOR_WHITE, NULL, 0, 0, GFC_COLOR_WHITE);
-	for (i = -8; i < tileSize.x + 8; i++)
-	{
-		for (j = -5; j < tileSize.y + 5; j++)
-		{
-			gfc_matrix4_from_vectors(
-				id,
-				gfc_vector3d(
-					level->tileDim * i + level->tileDim / 2,
-					level->tileDim * j + level->tileDim / 2,
-					-16
-				),
-				gfc_vector3d(0, 0, 0),
-				gfc_vector3d(1, 1, 1)
-			);
-			model_draw(level->tile, id, GFC_COLOR_WHITE, NULL, 0, 0, GFC_COLOR_WHITE);
-
-			if ((i < 0 || j < 0 || level_get_tile_index(level, i, j) == -1) ||
-				!level->tileMap[level_get_tile_index(level, i, j)])
-			{
-				gfc_matrix4_from_vectors(
-					id,
-					gfc_vector3d(
-						level->tileDim * i + level->tileDim / 2,
-						level->tileDim * j + level->tileDim / 2,
-						-8
-					),
-					gfc_vector3d(0, 0, 0),
-					gfc_vector3d(1, 1, 1)
-				);
-				model_draw(level->wall, id, GFC_COLOR_WHITE, NULL, 0, 0, GFC_COLOR_WHITE);
-			}
-		}
-	}
+	if (level->bakedTiles) model_draw(level->bakedTiles, id, GFC_COLOR_WHITE, NULL, 0, 0, GFC_COLOR_WHITE);
+	if (level->bakedWalls) model_draw(level->bakedWalls, id, GFC_COLOR_WHITE, NULL, 0, 0, GFC_COLOR_WHITE);
 }
+
 
 Sint32 level_get_tile_index(Level *level, Uint16 x, Uint16 y)
 {

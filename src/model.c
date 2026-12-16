@@ -871,7 +871,7 @@ void model_draw_armature_frame(
             uboData.flags.x = 1;
         }
         uboData.mesh.color = gfc_color_to_vector4f(highlightColor);
-        gf3d_mesh_queue_render_multi(mesh, gf3d_mesh_get_highlight_pipeline(), &uboData, model->textures, model->textureCount, texture);
+        gf3d_mesh_queue_render_multi(mesh, gf3d_mesh_get_highlight_pipeline(), &uboData, NULL, 0, NULL);
     }
 }
 

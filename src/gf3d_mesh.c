@@ -746,7 +746,6 @@ Mesh* gf3d_mesh_load_obj(const char* filename)
         gfc_list_append(mesh->primitives, primitive);
     }
 
-    gfc_list_append(mesh->primitives, primitive);
     memcpy(&mesh->bounds, &obj->bounds, sizeof(GFC_Box));//TODO: this isn't right
     gfc_line_cpy(mesh->filename, filename);
     return mesh;

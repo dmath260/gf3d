@@ -177,7 +177,7 @@ void entity_draw(Entity* ent)
 	if (ent == player_get_the()) colorMod = GFC_COLOR_YELLOW;
 	else if (!ent->team) colorMod = GFC_COLOR_GREEN;
 	else colorMod = GFC_COLOR_RED;
-	draw_3d_cube(aabb, gfc_vector3d(0,0,0), gfc_vector3d(0,0,0), gfc_vector3d(1,1,1), colorMod);
+	draw_3d_cube(aabb, colorMod);
 }
 
 void entity_system_draw()

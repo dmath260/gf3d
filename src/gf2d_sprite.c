@@ -414,7 +414,6 @@ void gf2d_sprite_draw(
         drawClip,
         drawFlip,
         frame);
-    //slog("Rendering sprite %s", sprite->filename);
     gf3d_pipeline_queue_render(
         gf2d_sprite.pipe,
         sprite->buffer,

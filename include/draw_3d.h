@@ -22,6 +22,8 @@ void draw_3d_init();
  */
 void draw_3d_edge_3d(GFC_Edge3D edge, GFC_Vector3D position, GFC_Vector3D rotation, GFC_Vector3D scale, float radius, GFC_Color color);
 
+void draw_3d_cube(GFC_Box cube, GFC_Color colorMod);
+
 /**
  * @brief draw a cube outline with the given orientation, centered on position
  * @param cube the cube dimensions to draw.  (x,y,and z are offsets from center)

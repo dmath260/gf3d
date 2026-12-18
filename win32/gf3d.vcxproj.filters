@@ -37,9 +37,6 @@
     <Filter Include="Resource Files\Shaders\Sprite">
       <UniqueIdentifier>{aeddfea2-7a84-41ba-9170-846539163a72}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Resource Files\Shaders\Models">
-      <UniqueIdentifier>{75bed405-b1b4-4ed4-b1ee-ae2209bf6c5c}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Source Files\pmd">
       <UniqueIdentifier>{625558da-91a8-4fad-9a96-75b74213b4a3}</UniqueIdentifier>
     </Filter>
@@ -81,6 +78,12 @@
     </Filter>
     <Filter Include="Resource Files\Shaders\Highlight">
       <UniqueIdentifier>{3f022856-6609-4878-bcfa-f9ea5a045cae}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resource Files\Shaders\Default">
+      <UniqueIdentifier>{f307f949-8fec-401e-a0f1-e6b0cf3d7e44}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resource Files\Shaders\Particle">
+      <UniqueIdentifier>{a7ed9aa4-070e-41df-ba4a-9a8e6365de36}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -330,12 +333,15 @@
     <ClInclude Include="..\include\gf3d_materials.h">
       <Filter>Header Files\gf3d</Filter>
     </ClInclude>
+    <ClInclude Include="..\include\gf3d_effects.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\light.h">
+      <Filter>Header Files\pmd</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\gfc\simple_logger\src\simple_logger.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\src\game.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\src\gf2d_actor.c">
@@ -575,6 +581,15 @@
     <ClCompile Include="..\src\gf3d_camera.c">
       <Filter>Source Files\gf3d</Filter>
     </ClCompile>
+    <ClCompile Include="..\src\gf3d_effects.c">
+      <Filter>Source Files\gf3d</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\light.c">
+      <Filter>Source Files\pmd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\game.c">
+      <Filter>Source Files\pmd</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\shaders\sprite.frag">
@@ -582,12 +597,6 @@
     </None>
     <None Include="..\shaders\sprite.vert">
       <Filter>Resource Files\Shaders\Sprite</Filter>
-    </None>
-    <None Include="..\shaders\model.frag">
-      <Filter>Resource Files\Shaders\Models</Filter>
-    </None>
-    <None Include="..\shaders\model.vert">
-      <Filter>Resource Files\Shaders\Models</Filter>
     </None>
     <None Include="..\config\model_pipeline.cfg">
       <Filter>Resource Files\Pipelines</Filter>
@@ -729,6 +738,21 @@
     </None>
     <None Include="..\shaders\highlight.vert">
       <Filter>Resource Files\Shaders\Highlight</Filter>
+    </None>
+    <None Include="..\shaders\default.frag">
+      <Filter>Resource Files\Shaders\Default</Filter>
+    </None>
+    <None Include="..\shaders\default.vert">
+      <Filter>Resource Files\Shaders\Default</Filter>
+    </None>
+    <None Include="..\shaders\default_alpha.frag">
+      <Filter>Resource Files\Shaders\Default</Filter>
+    </None>
+    <None Include="..\shaders\particle.frag">
+      <Filter>Resource Files\Shaders\Particle</Filter>
+    </None>
+    <None Include="..\shaders\particle.vert">
+      <Filter>Resource Files\Shaders\Particle</Filter>
     </None>
   </ItemGroup>
 </Project>

@@ -1,6 +1,8 @@
 #ifndef __GF3D_LIGHTS_H__
 #define __GF3D_LIGHTS_H__
 
+#include "simple_json.h"
+
 #include "gfc_list.h"
 
 #include "gf3d_vgraphics.h"
@@ -8,7 +10,7 @@
 /**
  * needs to remain in sync with the shader ubo
  */
-#define MAX_SHADER_LIGHTS 32
+#define MAX_SHADER_LIGHTS 16
 
 typedef enum
 {

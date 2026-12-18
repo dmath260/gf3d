@@ -103,8 +103,42 @@
       ]
     },
     {
-      "name": "Torchic",
+      "name": "Torchic (M)",
       "model": "models/0255/0255.model",
+      "bounds": {
+        "m": [
+          -2,
+          -2,
+          0
+        ],
+        "s": [
+          4,
+          4,
+          4
+        ]
+      },
+      "scale": [
+        2,
+        2,
+        2
+      ],
+      "type1": "Fire",
+      "type2": "None",
+      "hp": 52,
+      "attack": 22,
+      "defense": 21,
+      "specialAttack": 22,
+      "specialDefense": 21,
+      "moves": [
+        "Growl",
+        "Scratch",
+        "Ember",
+        "Peck"
+      ]
+    },
+    {
+      "name": "Torchic (F)",
+      "model": "models/0255/0255f.model",
       "bounds": {
         "m": [
           -2,

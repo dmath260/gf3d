@@ -442,9 +442,9 @@ void gf3d_mesh_queue_render_multi(Mesh* mesh, Pipeline* pipe, void* uboData, Tex
         primitive = gfc_list_get_nth(mesh->primitives, i);
         if (!primitive)continue;
         tex = backup;
-        if ((textures) && (i < textureCount) && (i < textureCount) && (textures[i]))
+        if ((textures) && (primitive->materialIndex < textureCount) && (textures[primitive->materialIndex]))
         {
-            tex = textures[i];
+            tex = textures[primitive->materialIndex];
         }
         gf3d_pipeline_queue_render(
             pipe,
@@ -644,6 +644,7 @@ MeshPrimitive* gf3d_mesh_primitive_copy(MeshPrimitive* in)
     out = gf3d_mesh_primitive_new();
     if (!out)return NULL;
     out->objData = gf3d_obj_duplicate(in->objData);
+    out->materialIndex = in->materialIndex;
     if (!out->objData)
     {
         gf3d_mesh_primitive_free(out);
@@ -702,6 +703,7 @@ Mesh* gf3d_mesh_load_obj(const char* filename)
 
             primitive = gf3d_mesh_primitive_new();
             if (!primitive) continue;
+            primitive->materialIndex = mat;
 
             primitive->objData = (ObjData*)gfc_allocate_array(sizeof(ObjData), 1);
             primitive->objData->face_count = matFaceCount;

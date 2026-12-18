@@ -2,6 +2,7 @@
 #include "simple_json.h"
 
 #include "gf3d_obj_load.h"
+#include "gf3d_lights.h"
 
 #include "level.h"
 #include "player.h"
@@ -332,12 +333,13 @@ void level_free(Level* level)
 void level_draw(Level* level)
 {
 	GFC_Matrix4 id;
+	LightUBO light_ubo;
 	if (!level) return;
+	light_ubo = gf3d_light_get_global_lights_ubo();
 	gfc_matrix4_identity(id);
 	model_draw_sky(level->sky, id, GFC_COLOR_WHITE);
-	model_draw(level->terrain, level->terrainMatrix, GFC_COLOR_WHITE, NULL, 0, 0, GFC_COLOR_WHITE);
-	if (level->bakedTiles) model_draw(level->bakedTiles, id, GFC_COLOR_WHITE, NULL, 0, 0, GFC_COLOR_WHITE);
-	if (level->bakedWalls) model_draw(level->bakedWalls, id, GFC_COLOR_WHITE, NULL, 0, 0, GFC_COLOR_WHITE);
+	if (level->bakedTiles) model_draw(level->bakedTiles, id, GFC_COLOR_WHITE, &light_ubo, 0, 0, GFC_COLOR_WHITE);
+	if (level->bakedWalls) model_draw(level->bakedWalls, id, GFC_COLOR_WHITE, &light_ubo, 0, 0, GFC_COLOR_WHITE);
 }
 
 
@@ -386,18 +388,21 @@ GFC_Rect level_get_room_bounds(Level* level, GFC_Vector3D pos)
 		bounds.x = d;
 		idx--;
 	}
+	idx = level_get_tile_index(level, pos_tile.x, pos_tile.y);
 	for (d = pos_tile.x + 1; d < tileSize.x; d++)
 	{
 		if (level->tileMap[idx + 1] != r) break;
 		bounds.w = d;
 		idx++;
 	}
+	idx = level_get_tile_index(level, pos_tile.x, pos_tile.y);
 	for (d = pos_tile.y - 1; d >= 0; d--)
 	{
 		if (level->tileMap[idx - tileSize.x] != r) break;
 		bounds.y = d;
 		idx -= tileSize.x;
 	}
+	idx = level_get_tile_index(level, pos_tile.x, pos_tile.y);
 	for (d = pos_tile.y + 1; d < tileSize.y; d++)
 	{
 		if (level->tileMap[idx + tileSize.x] != r) break;

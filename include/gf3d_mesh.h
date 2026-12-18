@@ -55,6 +55,7 @@ typedef struct
     Uint32          faceCount;
     VkBuffer        faceBuffer;
     VkDeviceMemory  faceBufferMemory;
+    Uint32          materialIndex;
     ObjData* objData;
 }MeshPrimitive;
 

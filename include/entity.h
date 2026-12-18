@@ -16,6 +16,8 @@ typedef struct Entity_S
 	GFC_Vector3D rotation;
 	GFC_Vector3D scale;
 	GFC_Matrix4 mat;
+	Uint8 frame;
+	float frameTimer;
 
 	GFC_Box bounds;
 

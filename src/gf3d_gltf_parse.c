@@ -339,7 +339,7 @@ void gf3d_gltf_reorg_obj(ObjData *obj)
 
 Mesh *gf3d_gltf_parse_mesh(SJson *meshData,GLTF *gltf)
 {
-    int i,c;
+    int i,c,matIndex;
     Mesh *mesh;
     ObjData *obj;
     MeshPrimitive *primitive;
@@ -368,6 +368,12 @@ Mesh *gf3d_gltf_parse_mesh(SJson *meshData,GLTF *gltf)
         {
             gf3d_obj_free(obj);
             continue;
+        }
+
+        matIndex = 0;
+        if (sj_object_get_value_as_int(primitiveData, "material", &matIndex))
+        {
+            primitive->materialIndex = (Uint32)matIndex;
         }
         
         primitive->objData = obj;

@@ -35,6 +35,7 @@
 #include "draw_3d.h"
 #include "turn.h"
 #include "battle.h"
+#include "light.h"
 
 extern int __DEBUG;
 
@@ -68,6 +69,7 @@ int main(int argc,char *argv[])
     gf3d_vgraphics_init("config/setup.cfg");
     draw_3d_init();
     gf2d_draw_manager_init(1000);
+    gf3d_armature_system_init(1000);
     gfc_sound_init_config("config/audio.cfg");
     gf2d_font_init("config/font.cfg");
     gf2d_actor_init(1000);
@@ -79,6 +81,7 @@ int main(int argc,char *argv[])
     entity_init(1000);
     turn_init(5, 20, 1000);
     battle_init();
+    light_init();
     
     //game init
     slog_sync();
@@ -101,11 +104,12 @@ int main(int argc,char *argv[])
 
         // entity updates
         entity_system_update();
+        light_update();
 
         // start draw
         gf3d_vgraphics_render_start();
         player = player_get_the();
-
+        
         // 3D draws
         level = level_get_the();
         if (level) level_draw(level);
@@ -117,7 +121,7 @@ int main(int argc,char *argv[])
         gf2d_mouse_draw();
 
         gf3d_vgraphics_render_end();
-        if (!main_menu_is_open() && !_done && (!player || gfc_input_command_pressed("exit"))) pmd_cleanup(); // exit condition
+        if (!main_menu_is_open() && !_done && (!player || gfc_input_command_pressed("exit"))) pmd_cleanup();
         game_frame_delay();
     }    
     vkDeviceWaitIdle(gf3d_vgraphics_get_default_logical_device());    

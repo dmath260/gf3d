@@ -145,7 +145,7 @@
                   "actor": "actors/button.actor"
                 }
               },
-              {
+                            {
                 "type": "button",
                 "id": 61,
                 "bounds": [
@@ -188,7 +188,7 @@
                     255,
                     255
                   ],
-                  "text": "Continue",
+                  "text": "Edit Dungeon",
                   "justify": "center",
                   "align": "top",
                   "style": "H5"

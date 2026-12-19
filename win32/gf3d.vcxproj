@@ -53,6 +53,7 @@
     <ClInclude Include="..\include\battle_types.h" />
     <ClInclude Include="..\include\draw_3d.h" />
     <ClInclude Include="..\include\dungeon.h" />
+    <ClInclude Include="..\include\dungeon_editor.h" />
     <ClInclude Include="..\include\entity.h" />
     <ClInclude Include="..\include\gf2d_actor.h" />
     <ClInclude Include="..\include\gf2d_camera.h" />
@@ -137,6 +138,7 @@
     <ClCompile Include="..\src\battle.c" />
     <ClCompile Include="..\src\draw_3d.c" />
     <ClCompile Include="..\src\dungeon.c" />
+    <ClCompile Include="..\src\dungeon_editor.c" />
     <ClCompile Include="..\src\entity.c" />
     <ClCompile Include="..\src\game.c" />
     <ClCompile Include="..\src\gf2d_actor.c" />
@@ -207,6 +209,7 @@
     <None Include="..\levels\testlevel.json" />
     <None Include="..\menus\alert_menu.json" />
     <None Include="..\menus\color_pick.json" />
+    <None Include="..\menus\dungeon_editor.json" />
     <None Include="..\menus\key_value.json" />
     <None Include="..\menus\key_value_list.json" />
     <None Include="..\menus\main_menu.json" />

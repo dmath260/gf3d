@@ -12,6 +12,7 @@
 #include "gf2d_mouse.h"
 
 #include "main_menu.h"
+#include "dungeon_editor.h"
 #include "pmd.h"
 
 extern void exitGame();
@@ -93,36 +94,40 @@ int main_menu_draw(Window *win)
     return 0;
 }
 
-int main_menu_update(Window *win,GFC_List *updateList)
+int main_menu_update(Window* win, GFC_List* updateList)
 {
-    int i,count;
-    Element *e;
+    int i, count;
+    Element* e;
     MainMenuData* data;
     if (!win)return 0;
     if (!updateList)return 0;
+    if (dungeon_editor_is_open())return 0;
     data = (MainMenuData*)win->data;
     if (!data)return 0;
-    
+
     count = gfc_list_get_count(updateList);
     for (i = 0; i < count; i++)
     {
-        e = gfc_list_get_nth(updateList,i);
+        e = gfc_list_get_nth(updateList, i);
         if (!e)continue;
-        switch(e->index)
+        switch (e->index)
         {
-            case 51:
-                main_menu_close();
-                gf2d_window_free(win);
-                main_menu_start_new_game();
-                return 1;
-            case 71:
-                window_text_entry("Enter Save Game to Load", data->filename, win->data, GFCLINELEN, 1, 0, onFileLoadOk,onFileLoadCancel);
-                return 1;
-            case 81:
-                main_menu_close();
-                gf2d_window_free(win);
-                exitGame();
-                return 1;
+        case 51:
+            main_menu_close();
+            gf2d_window_free(win);
+            main_menu_start_new_game();
+            return 1;
+        case 61:
+            dungeon_editor_open();
+            return 1;
+        case 71:
+            window_text_entry("Enter Save Game to Load", data->filename, win->data, GFCLINELEN, 1, 0, onFileLoadOk, onFileLoadCancel);
+            return 1;
+        case 81:
+            main_menu_close();
+            gf2d_window_free(win);
+            exitGame();
+            return 1;
         }
     }
     return 0;

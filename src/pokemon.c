@@ -137,7 +137,11 @@ Entity* pokemon_spawn(GFC_Vector3D position, const char* pokemonName, Uint8 team
 
 	self->think = pokemon_think;
 	self->free = pokemon_free;
-	turn_order_add(self);
+	if (!turn_order_add(self))
+	{
+		entity_free(self);
+		return NULL;
+	}
 
 	return self;
 }

@@ -339,6 +339,9 @@
     <ClInclude Include="..\include\light.h">
       <Filter>Header Files\pmd</Filter>
     </ClInclude>
+    <ClInclude Include="..\include\dungeon_editor.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\gfc\simple_logger\src\simple_logger.c">
@@ -590,6 +593,9 @@
     <ClCompile Include="..\src\game.c">
       <Filter>Source Files\pmd</Filter>
     </ClCompile>
+    <ClCompile Include="..\src\dungeon_editor.c">
+      <Filter>Source Files\pmd</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\shaders\sprite.frag">
@@ -759,6 +765,9 @@
     </None>
     <None Include="..\levels\randomdungeon1.json">
       <Filter>Resource Files\Level</Filter>
+    </None>
+    <None Include="..\menus\dungeon_editor.json">
+      <Filter>Resource Files\Menus</Filter>
     </None>
   </ItemGroup>
 </Project>

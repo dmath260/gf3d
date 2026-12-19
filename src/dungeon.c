@@ -2421,6 +2421,7 @@ GeneratedDungeon dungeon_generate(const DungeonGenParams* params)
     int validCount;
     int numTraps;
     int numEnemies;
+    int maxEnemies;
     int i;
     int j;
     Sint32 mapIdx;
@@ -2656,10 +2657,17 @@ GeneratedDungeon dungeon_generate(const DungeonGenParams* params)
 
     if (validCount > 0 && params->initialEnemyDensity > 0)
     {
+        maxEnemies = (int)turn_get_max_ents() - (DUNGEON_MAX_ALLIES + 1);
+        if (maxEnemies <= 0)
+        {
+            maxEnemies = 15;
+        }
+
         numEnemies = dungeon_rand_range(
             params->initialEnemyDensity / 2,
             params->initialEnemyDensity);
         if (numEnemies < 1) numEnemies = 1;
+        if (numEnemies > maxEnemies) numEnemies = maxEnemies;
         if (numEnemies > validCount) numEnemies = validCount;
 
         dungeon_shuffle_coords(validTiles, validCount);

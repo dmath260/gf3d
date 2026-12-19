@@ -37,9 +37,6 @@
     <Filter Include="Resource Files\Shaders\Sprite">
       <UniqueIdentifier>{aeddfea2-7a84-41ba-9170-846539163a72}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Resource Files\Shaders\Models">
-      <UniqueIdentifier>{75bed405-b1b4-4ed4-b1ee-ae2209bf6c5c}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Source Files\pmd">
       <UniqueIdentifier>{625558da-91a8-4fad-9a96-75b74213b4a3}</UniqueIdentifier>
     </Filter>
@@ -75,6 +72,18 @@
     </Filter>
     <Filter Include="Resource Files\Models\World">
       <UniqueIdentifier>{37983727-3691-44f3-8887-27d1b3770f51}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resource Files\Menus">
+      <UniqueIdentifier>{68852d89-65ed-4c8d-ab36-f39b3812cbac}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resource Files\Shaders\Highlight">
+      <UniqueIdentifier>{3f022856-6609-4878-bcfa-f9ea5a045cae}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resource Files\Shaders\Default">
+      <UniqueIdentifier>{f307f949-8fec-401e-a0f1-e6b0cf3d7e44}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resource Files\Shaders\Particle">
+      <UniqueIdentifier>{a7ed9aa4-070e-41df-ba4a-9a8e6365de36}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -300,12 +309,42 @@
     <ClInclude Include="..\include\gf2d_draw.h">
       <Filter>Header Files\gf3d</Filter>
     </ClInclude>
+    <ClInclude Include="..\include\dungeon.h">
+      <Filter>Header Files\pmd</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\pmd.h">
+      <Filter>Header Files\pmd</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\main_menu.h">
+      <Filter>Header Files\pmd</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\pmd_ui.h">
+      <Filter>Header Files\pmd</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\gf3d_armature.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\gf3d_lights.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\gf3d_particle.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\gf3d_materials.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\gf3d_effects.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\light.h">
+      <Filter>Header Files\pmd</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\dungeon_editor.h">
+      <Filter>Header Files\gf3d</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\gfc\simple_logger\src\simple_logger.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\src\game.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\src\gf2d_actor.c">
@@ -515,6 +554,48 @@
     <ClCompile Include="..\src\gf2d_draw.c">
       <Filter>Source Files\gf3d</Filter>
     </ClCompile>
+    <ClCompile Include="..\src\dungeon.c">
+      <Filter>Source Files\pmd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\OneDrive - NJIT\Coursework\Current Classes\IT 466\pmdrrt generation.c">
+      <Filter>Source Files\pmd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\pmd.c">
+      <Filter>Source Files\pmd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\main_menu.c">
+      <Filter>Source Files\pmd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\pmd_ui.c">
+      <Filter>Source Files\pmd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf3d_armature.c">
+      <Filter>Source Files\gf3d</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf3d_lights.c">
+      <Filter>Source Files\gf3d</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf3d_particle.c">
+      <Filter>Source Files\gf3d</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf3d_materials.c">
+      <Filter>Source Files\gf3d</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf3d_camera.c">
+      <Filter>Source Files\gf3d</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\gf3d_effects.c">
+      <Filter>Source Files\gf3d</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\light.c">
+      <Filter>Source Files\pmd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\game.c">
+      <Filter>Source Files\pmd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\dungeon_editor.c">
+      <Filter>Source Files\pmd</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\shaders\sprite.frag">
@@ -522,12 +603,6 @@
     </None>
     <None Include="..\shaders\sprite.vert">
       <Filter>Resource Files\Shaders\Sprite</Filter>
-    </None>
-    <None Include="..\shaders\model.frag">
-      <Filter>Resource Files\Shaders\Models</Filter>
-    </None>
-    <None Include="..\shaders\model.vert">
-      <Filter>Resource Files\Shaders\Models</Filter>
     </None>
     <None Include="..\config\model_pipeline.cfg">
       <Filter>Resource Files\Pipelines</Filter>
@@ -546,9 +621,6 @@
     </None>
     <None Include="..\config\highlight_pipeline.cfg">
       <Filter>Resource Files\Pipelines</Filter>
-    </None>
-    <None Include="..\shaders\high.frag">
-      <Filter>Resource Files\Shaders</Filter>
     </None>
     <None Include="..\config\input.cfg">
       <Filter>Resource Files\Configs</Filter>
@@ -634,11 +706,68 @@
     <None Include="..\defs\type.json">
       <Filter>Resource Files\Defs</Filter>
     </None>
-    <None Include="..\defs\stat.json">
+    <None Include="..\defs\statChanges.json">
       <Filter>Resource Files\Defs</Filter>
     </None>
     <None Include="..\config\font.cfg">
       <Filter>Resource Files\Configs</Filter>
+    </None>
+    <None Include="..\menus\yes_no_window.json">
+      <Filter>Resource Files\Menus</Filter>
+    </None>
+    <None Include="..\menus\alert_menu.json">
+      <Filter>Resource Files\Menus</Filter>
+    </None>
+    <None Include="..\menus\color_pick.json">
+      <Filter>Resource Files\Menus</Filter>
+    </None>
+    <None Include="..\menus\key_value.json">
+      <Filter>Resource Files\Menus</Filter>
+    </None>
+    <None Include="..\menus\key_value_list.json">
+      <Filter>Resource Files\Menus</Filter>
+    </None>
+    <None Include="..\menus\message_buffer.json">
+      <Filter>Resource Files\Menus</Filter>
+    </None>
+    <None Include="..\menus\text_entry_window.json">
+      <Filter>Resource Files\Menus</Filter>
+    </None>
+    <None Include="..\menus\main_menu.json">
+      <Filter>Resource Files\Menus</Filter>
+    </None>
+    <None Include="..\menus\move_list.json">
+      <Filter>Resource Files\Menus</Filter>
+    </None>
+    <None Include="..\shaders\highlight.frag">
+      <Filter>Resource Files\Shaders\Highlight</Filter>
+    </None>
+    <None Include="..\shaders\highlight.vert">
+      <Filter>Resource Files\Shaders\Highlight</Filter>
+    </None>
+    <None Include="..\shaders\default.frag">
+      <Filter>Resource Files\Shaders\Default</Filter>
+    </None>
+    <None Include="..\shaders\default.vert">
+      <Filter>Resource Files\Shaders\Default</Filter>
+    </None>
+    <None Include="..\shaders\default_alpha.frag">
+      <Filter>Resource Files\Shaders\Default</Filter>
+    </None>
+    <None Include="..\shaders\particle.frag">
+      <Filter>Resource Files\Shaders\Particle</Filter>
+    </None>
+    <None Include="..\shaders\particle.vert">
+      <Filter>Resource Files\Shaders\Particle</Filter>
+    </None>
+    <None Include="..\defs\pokemonStats.json">
+      <Filter>Resource Files\Defs</Filter>
+    </None>
+    <None Include="..\levels\randomdungeon1.json">
+      <Filter>Resource Files\Level</Filter>
+    </None>
+    <None Include="..\menus\dungeon_editor.json">
+      <Filter>Resource Files\Menus</Filter>
     </None>
   </ItemGroup>
 </Project>

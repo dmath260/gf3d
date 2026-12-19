@@ -1,5 +1,7 @@
 #include "simple_logger.h"
 
+#include "gf2d_message_buffer.h"
+
 #include "turn.h"
 #include "player.h"
 
@@ -44,6 +46,11 @@ void turn_init(Uint8 maxPlayers, Uint8 maxEnts, Uint16 maxTurns)
 	atexit(turn_close);
 }
 
+Uint8 turn_get_max_ents()
+{
+	return turn_manager.maxEnts;
+}
+
 Uint8 turn_order_add(Entity* ent)
 {
 	Uint16 i;
@@ -85,7 +92,7 @@ Uint8 turn_increment(Entity* ent)
 	{
 		if (!turn_manager.turnOrder[i])
 		{
-			if (i >= turn_manager.maxPlayers && gfc_random() * 200 < 1)
+			if (i >= turn_manager.maxPlayers && gfc_random() * 500 < 1)
 			{
 				pokemon_enemy_spawn_random();
 			}
@@ -147,8 +154,10 @@ Uint8 turn_remove(Entity* ent)
 
 void turn_reset()
 {
+	Uint8 i;
 	turn_manager.currentEnt = 0;
 	turn_manager.currentTurn = 0;
+	for (i = 0; i < turn_manager.maxEnts; i++) turn_manager.turnOrder[i] = NULL;
 }
 
 Uint8 turn_set_player(Entity* ent, Uint8 rotate)
@@ -204,6 +213,28 @@ Uint8 turn_next_player()
 	}
 
 	return 0;
+}
+
+void turn_give_player_team_xp(int xp)
+{
+	int i;
+	GFC_Color color;
+	if (xp <= 0) return;
+	for (i = 0; i < turn_manager.maxPlayers; i++)
+	{
+		if (!turn_manager.turnOrder[i]) continue;
+		if (turn_manager.turnOrder[i]->team) continue;
+		if (turn_manager.turnOrder[i]->hp <= 0) continue;
+		if (turn_manager.turnOrder[i]->lv >= 100) continue;
+		if (turn_manager.turnOrder[i] == player_get_the()) color = GFC_COLOR_YELLOW;
+		else color = GFC_COLOR_GREEN;
+		turn_manager.turnOrder[i]->xp += xp;
+		message_printf_color(color, "%s gained %i Exp. Points!", turn_manager.turnOrder[i]->name, xp);
+		if (turn_manager.turnOrder[i]->xp >= turn_manager.turnOrder[i]->nextLevelXP)
+		{
+			pokemon_level_up(turn_manager.turnOrder[i]);
+		}
+	}
 }
 
 Uint8 turn_anybody_moving()

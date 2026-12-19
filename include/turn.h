@@ -12,6 +12,12 @@
 void turn_init(Uint8 maxPlayers, Uint8 maxEnts, Uint16 maxTurns);
 
 /**
+ * @brief gets the maximum number of entities tracked by the turn system
+ * @return maxEnts, as configured in turn_init
+ */
+Uint8 turn_get_max_ents();
+
+/**
 * @brief adds an entity to the turn order
 * @param ent the entity to add
 * @return 1 on success, 0 on failure
@@ -58,6 +64,13 @@ Uint8 turn_set_player(Entity* ent, Uint8 swap);
 * @return 1 on success, 0 on failure (no healthy players left)
 */
 Uint8 turn_next_player();
+
+/**
+* @brief gives the entire player team a set amount of xp
+* @param xp the amount of xp to give them
+* @note only gives xp to players who are below level 100
+*/
+void turn_give_player_team_xp(int xp);
 
 /**
 * @brief checks if any entities that can take turns are currently moving

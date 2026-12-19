@@ -28,7 +28,7 @@
 #include "gf3d_commands.h"
 #include "gf3d_texture.h"
 #include "gf2d_sprite.h"
-
+#include "gf3d_particle.h"
 #include "gf3d_vgraphics.h"
 
 #include "model.h"
@@ -201,7 +201,11 @@ void gf3d_vgraphics_init(const char *config)
     gf3d_vgraphics.graphicsCommandPool = gf3d_command_graphics_pool_setup(gf3d_swapchain_get_swap_image_count());
 
     gf3d_vgraphics.enable_2d = 1;
-    model_init_system(1024);
+    gf3d_mesh_init(1024);//TODO: pull this from a parameter
+    model_manager_init(1024);
+    gf3d_particle_manager_init(1024);
+    renderPipe = gf3d_mesh_get_pipeline();
+
     gf2d_sprite_manager_init(1024);
     renderPipe = model_get_pipeline();
 

@@ -419,7 +419,7 @@ int window_text_entry_update(Window *win,GFC_List *updateList)
                 return 1;
             }
         }
-        if (strcmp(e->name,"enter")==0)
+        if ((e->index == 51) || (strcmp(e->name, "enter") == 0))
         {
             callback = (GFC_Callback*)gfc_list_get_nth(callbacks,0);
             if (callback)

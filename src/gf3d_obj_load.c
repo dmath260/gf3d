@@ -247,6 +247,7 @@ void gf3d_obj_load_get_data_from_file(ObjData *obj, const char *mem,size_t fileS
 
     p = mem;
     unique_mat_count = 0;
+    current_material_idx = 0;
     memset(known_materials, 0, sizeof(known_materials));
     while(sscanf(p, "%s", buf) != EOF)
     {
@@ -254,7 +255,7 @@ void gf3d_obj_load_get_data_from_file(ObjData *obj, const char *mem,size_t fileS
         if (strcmp(buf, "usemtl") == 0)
         {
             memset(mat_name, 0, sizeof(mat_name));
-            if(sscanf(p, "%s", mat_name) != EOF);
+            if(sscanf(p, "%s", mat_name) != EOF)
             {
                 found_idx = -1;
                 for (i = 0; i < unique_mat_count; i++) {

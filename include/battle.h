@@ -19,6 +19,13 @@ void battle_init();
 BattleType battle_type_to_enum(const char* type);
 
 /**
+* @brief converts a type from enum to color
+* @param type the enum corresponding to the type
+* @return the color corresponding to the type, or BATTLE_COLOR_NONE on error
+*/
+GFC_Color battle_type_to_color(BattleType type);
+
+/**
 * @brief uses a move
 * @param user the entity using a move
 * @param target the target of the move

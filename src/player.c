@@ -2,12 +2,13 @@
 
 #include "gfc_input.h"
 
-#include "gf3d_vgraphics.h"
+#include "gf2d_message_buffer.h"
 
 #include "player.h"
 #include "level.h"
 #include "turn.h"
 #include "battle.h"
+#include "pmd.h"
 
 static Entity* thePlayer = NULL;
 Uint32 swapFrame = 0;
@@ -35,12 +36,12 @@ Entity* player_get_the()
 	return thePlayer;
 }
 
-Entity* player_spawn(GFC_Vector3D position, const char* pokemonName)
+Entity* player_spawn(GFC_Vector3D position, const char* pokemonName, Uint8 lv)
 {
 	PlayerEntityData* data;
 	Entity* self;
 	if (thePlayer) return thePlayer;
-	self = pokemon_spawn(position, pokemonName, 0);
+	self = pokemon_spawn(position, pokemonName, 0, lv);
 	if (!self) return NULL;
 	self->think = player_think;
 	self->update = player_update;
@@ -97,7 +98,8 @@ int player_think(Entity* self)
 	GFC_Vector3D move = {0};
 	Level* level;
 	GFC_Vector2D tile = {0};
-	int idx_new, idx_old;
+	int idx_new, idx_old, trap, i, j;
+	Uint8 random, maximum;
 	Entity* target;
 	if (!self || !self->data || turn_anybody_moving()) return 0;
 	data = (PlayerEntityData*)self->data;
@@ -116,7 +118,7 @@ int player_think(Entity* self)
 			self->thinkPosTile.y - self->dir.y
 		);
 		target = level->entityMap[idx_new];
-		if (gfc_input_command_pressed("pan_up"))
+		if (gfc_input_command_pressed("scroll_up"))
 		{
 			idx_new = 0;
 		}
@@ -124,7 +126,7 @@ int player_think(Entity* self)
 		{
 			idx_new = 1;
 		}
-		else if (gfc_input_command_pressed("pan_down"))
+		else if (gfc_input_command_pressed("scroll_down"))
 		{
 			idx_new = 2;
 		}
@@ -213,6 +215,135 @@ int player_think(Entity* self)
 		move.x /= -1;
 		move.y /= -1;
 		self->velocity = move;
+
+		// check for traps
+		trap = level_is_tile_trap(level, self->thinkPosTile);
+		if (trap == 5)
+		{
+			random = 1;
+			message_new("A Random Trap has been activated!");
+			trap = 1 + floor(4 * gfc_random());
+		}
+		random = 0;
+		switch (trap)
+		{
+			case 7:
+				pmd_next_floor();
+				return 0;
+			case 4:
+				if (!random) message_new("A Spiky Trap has been activated!");
+				// be nice and don't kill the player bc I don't want to deal with that outcome
+				i = min(25, self->hp - 1);
+				self->hp -= i;
+				message_printf_color(GFC_COLOR_RED, "The Spiky Trap hit %s for %i damage!", self->name, i);
+				level->trapMap[level_get_tile_index(level, self->thinkPosTile.x, self->thinkPosTile.y)] = 0;
+				break;
+			case 3:
+				if (!random) message_new("A Summon Trap has been activated!");
+				message_new("It sprayed a Pokémon-attracting scent!");
+				maximum = 0;
+				for (i = -1; i <= 1; i++)
+				{
+					for (j = -1; j <= 1; j++)
+					{
+						if (level_is_tile_free(level, gfc_vector2d(
+							self->thinkPosTile.x + i,
+							self->thinkPosTile.y + j
+						))) maximum++;
+					}
+				}
+				if (maximum == 0)
+				{
+					message_new("But nothing happened.");
+					break;
+				}
+				if (maximum == 1)
+				{
+					random = 1;
+					maximum = 0;
+				}
+				else
+				{
+					random = 2 + floor(gfc_random() * (min(maximum, 4) - 1)); // [2, min(4, maximum)]
+					maximum -= random;
+				}
+				for (i = -1; i <= 1; i++)
+				{
+					for (j = -1; j <= 1; j++)
+					{
+						tile = gfc_vector2d(self->thinkPosTile.x + i, self->thinkPosTile.y + j);
+						if (!level_is_tile_free(level, tile)) continue;
+						if (maximum <= 0 || random > floor(gfc_random() * (maximum + random)))
+						{
+							pokemon_enemy_spawn(tile);
+							random--;
+						}
+						else maximum--;
+					}
+				}
+				message_new("Pokémon were drawn close!");
+				level->trapMap[level_get_tile_index(level, self->thinkPosTile.x, self->thinkPosTile.y)] = 0;
+				break;
+			case 2:
+				if (!random) message_new("A Warp Trap has been activated!");
+				level->trapMap[level_get_tile_index(level, self->thinkPosTile.x, self->thinkPosTile.y)] = 0;
+				for (i = 0; i < 100; i++)
+				{
+					tile.x = floor(level->tileSize.x * gfc_random());
+					tile.y = floor(level->tileSize.y * gfc_random());
+					idx_new = level_get_tile_index(level, tile.x, tile.y);
+					if (!level_is_tile_free(level, tile) || level->tileMap[idx_new] < 2 || level->trapMap[idx_new])
+						continue;
+					i = level_get_tile_index(level, self->thinkPosTile.x, self->thinkPosTile.y);
+					j = level_get_tile_index(level, tile.x, tile.y);
+					level->entityMap[i] = NULL;
+					level->entityMap[j] = self;
+					self->thinkPosTile = gfc_vector2d(tile.x, tile.y);
+					self->positionTile = self->thinkPosTile;
+					self->thinkPos = gfc_vector3d(
+						level->tileDim * (tile.x + 0.5),
+						level->tileDim * (tile.y + 0.5),
+						self->thinkPos.z
+					);
+					self->position = self->thinkPos;
+					self->velocity = gfc_vector3d(0, 0, 0);
+					break;
+				}
+				message_printf_color(GFC_COLOR_RED, "%s warped!", self->name);
+				break;
+			case 1:
+				if (!random) message_new("A Mud Trap has been activated!");
+				message_new("The trap splashed mud!");
+				random = floor(gfc_random() * 6);
+				if (self->statChanges[random] > 3)
+				{
+					self->statChanges[random] = max(0, self->statChanges[random] - 3);
+					switch (random)
+					{
+						case 0:
+							message_printf_color(GFC_COLOR_RED, "%s's Attack fell sharply!", self->name);
+							break;
+						case 1:
+							message_printf_color(GFC_COLOR_RED, "%s's Defense fell sharply!", self->name);
+							break;
+						case 2:
+							message_printf_color(GFC_COLOR_RED, "%s's Sp. Atk fell sharply!", self->name);
+							break;
+						case 3:
+							message_printf_color(GFC_COLOR_RED, "%s's Sp. Def fell sharply!", self->name);
+							break;
+						case 4:
+							message_printf_color(GFC_COLOR_RED, "%s's Accuracy fell sharply!", self->name);
+							break;
+						case 5:
+							message_printf_color(GFC_COLOR_RED, "%s's Evasiveness fell sharply!", self->name);
+							break;
+					}
+				}
+				level->trapMap[level_get_tile_index(level, self->thinkPosTile.x, self->thinkPosTile.y)] = 0;
+				break;
+		}
+
 		return 1;
 	}
 	return 0;

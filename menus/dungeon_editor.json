@@ -1,0 +1,2053 @@
+{
+  "window": {
+    "name": "dungeon_editor",
+    "color": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "dimensions": [
+      0,
+      0,
+      1160,
+      640
+    ],
+    "justify": "center",
+    "align": "middle",
+    "elements": [
+      {
+        "type": "label",
+        "id": 1,
+        "bounds": [
+          20,
+          14,
+          520,
+          32
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "text": "Dungeon Floor Editor",
+        "justify": "left",
+        "align": "middle",
+        "style": "H2"
+      },
+      {
+        "type": "label",
+        "id": 2,
+        "bounds": [
+          620,
+          14,
+          516,
+          32
+        ],
+        "color": [
+          255,
+          230,
+          120,
+          255
+        ],
+        "text": "Floor 1 / 1",
+        "justify": "right",
+        "align": "middle",
+        "style": "H3"
+      },
+      {
+        "type": "button",
+        "id": 10,
+        "bounds": [
+          14,
+          56,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "highColor": [
+          255,
+          255,
+          160,
+          255
+        ],
+        "pressColor": [
+          200,
+          200,
+          200,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 101,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "< Prev",
+          "justify": "center",
+          "align": "middle",
+          "style": "H6"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 102,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "button",
+        "id": 11,
+        "bounds": [
+          176,
+          56,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "highColor": [
+          255,
+          255,
+          160,
+          255
+        ],
+        "pressColor": [
+          200,
+          200,
+          200,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 111,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "Next >",
+          "justify": "center",
+          "align": "middle",
+          "style": "H6"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 112,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "button",
+        "id": 12,
+        "bounds": [
+          338,
+          56,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "highColor": [
+          255,
+          255,
+          160,
+          255
+        ],
+        "pressColor": [
+          200,
+          200,
+          200,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 121,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "< Swap",
+          "justify": "center",
+          "align": "middle",
+          "style": "H6"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 122,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "button",
+        "id": 13,
+        "bounds": [
+          500,
+          56,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "highColor": [
+          255,
+          255,
+          160,
+          255
+        ],
+        "pressColor": [
+          200,
+          200,
+          200,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 131,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "Swap >",
+          "justify": "center",
+          "align": "middle",
+          "style": "H6"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 132,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "button",
+        "id": 14,
+        "bounds": [
+          662,
+          56,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "highColor": [
+          160,
+          255,
+          160,
+          255
+        ],
+        "pressColor": [
+          200,
+          200,
+          200,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 141,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "+ Before",
+          "justify": "center",
+          "align": "middle",
+          "style": "H6"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 142,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "button",
+        "id": 15,
+        "bounds": [
+          824,
+          56,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "highColor": [
+          160,
+          255,
+          160,
+          255
+        ],
+        "pressColor": [
+          200,
+          200,
+          200,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 151,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "+ After",
+          "justify": "center",
+          "align": "middle",
+          "style": "H6"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 152,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "button",
+        "id": 16,
+        "bounds": [
+          986,
+          56,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "highColor": [
+          255,
+          140,
+          140,
+          255
+        ],
+        "pressColor": [
+          200,
+          200,
+          200,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 161,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "Delete",
+          "justify": "center",
+          "align": "middle",
+          "style": "H6"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 162,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "label",
+        "id": 100,
+        "bounds": [
+          20,
+          120,
+          240,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "text": "Layout: 0x00 Medium-Large",
+        "justify": "left",
+        "align": "middle",
+        "style": "H6"
+      },
+      {
+        "type": "button",
+        "id": 105,
+        "bounds": [
+          264,
+          120,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 1051,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "-",
+          "justify": "center",
+          "align": "middle",
+          "style": "H5"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 1052,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "button",
+        "id": 106,
+        "bounds": [
+          426,
+          120,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 1061,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "+",
+          "justify": "center",
+          "align": "middle",
+          "style": "H5"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 1062,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "label",
+        "id": 110,
+        "bounds": [
+          20,
+          168,
+          240,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "text": "Floor Connectivity: 15",
+        "justify": "left",
+        "align": "middle",
+        "style": "H6"
+      },
+      {
+        "type": "button",
+        "id": 115,
+        "bounds": [
+          264,
+          168,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 1151,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "-",
+          "justify": "center",
+          "align": "middle",
+          "style": "H5"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 1152,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "button",
+        "id": 116,
+        "bounds": [
+          426,
+          168,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 1161,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "+",
+          "justify": "center",
+          "align": "middle",
+          "style": "H5"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 1162,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "label",
+        "id": 120,
+        "bounds": [
+          20,
+          216,
+          240,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "text": "Extra Hallway Density: 5",
+        "justify": "left",
+        "align": "middle",
+        "style": "H6"
+      },
+      {
+        "type": "button",
+        "id": 125,
+        "bounds": [
+          264,
+          216,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 1251,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "-",
+          "justify": "center",
+          "align": "middle",
+          "style": "H5"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 1252,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "button",
+        "id": 126,
+        "bounds": [
+          426,
+          216,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 1261,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "+",
+          "justify": "center",
+          "align": "middle",
+          "style": "H5"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 1262,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "label",
+        "id": 130,
+        "bounds": [
+          20,
+          264,
+          240,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "text": "Room Density: 6",
+        "justify": "left",
+        "align": "middle",
+        "style": "H6"
+      },
+      {
+        "type": "button",
+        "id": 135,
+        "bounds": [
+          264,
+          264,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 1351,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "-",
+          "justify": "center",
+          "align": "middle",
+          "style": "H5"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 1352,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "button",
+        "id": 136,
+        "bounds": [
+          426,
+          264,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 1361,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "+",
+          "justify": "center",
+          "align": "middle",
+          "style": "H5"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 1362,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "label",
+        "id": 140,
+        "bounds": [
+          20,
+          312,
+          240,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "text": "Allow Dead Ends: False",
+        "justify": "left",
+        "align": "middle",
+        "style": "H6"
+      },
+      {
+        "type": "button",
+        "id": 145,
+        "bounds": [
+          264,
+          312,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 1451,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "Toggle",
+          "justify": "center",
+          "align": "middle",
+          "style": "H6"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 1452,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "label",
+        "id": 150,
+        "bounds": [
+          604,
+          120,
+          214,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "text": "Darkness: 6",
+        "justify": "left",
+        "align": "middle",
+        "style": "H6"
+      },
+      {
+        "type": "button",
+        "id": 155,
+        "bounds": [
+          822,
+          120,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 1551,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "-",
+          "justify": "center",
+          "align": "middle",
+          "style": "H5"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 1552,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "button",
+        "id": 156,
+        "bounds": [
+          984,
+          120,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 1561,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "+",
+          "justify": "center",
+          "align": "middle",
+          "style": "H5"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 1562,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "label",
+        "id": 160,
+        "bounds": [
+          604,
+          168,
+          214,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "text": "Enemy Density: 8",
+        "justify": "left",
+        "align": "middle",
+        "style": "H6"
+      },
+      {
+        "type": "button",
+        "id": 165,
+        "bounds": [
+          822,
+          168,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 1651,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "-",
+          "justify": "center",
+          "align": "middle",
+          "style": "H5"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 1652,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "button",
+        "id": 166,
+        "bounds": [
+          984,
+          168,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 1661,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "+",
+          "justify": "center",
+          "align": "middle",
+          "style": "H5"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 1662,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "label",
+        "id": 170,
+        "bounds": [
+          604,
+          216,
+          214,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "text": "Trap Density: 12",
+        "justify": "left",
+        "align": "middle",
+        "style": "H6"
+      },
+      {
+        "type": "button",
+        "id": 175,
+        "bounds": [
+          822,
+          216,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 1751,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "-",
+          "justify": "center",
+          "align": "middle",
+          "style": "H5"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 1752,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "button",
+        "id": 176,
+        "bounds": [
+          984,
+          216,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 1761,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "+",
+          "justify": "center",
+          "align": "middle",
+          "style": "H5"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 1762,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "label",
+        "id": 180,
+        "bounds": [
+          604,
+          264,
+          214,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "text": "Seed: 0 (Random)",
+        "justify": "left",
+        "align": "middle",
+        "style": "H6"
+      },
+      {
+        "type": "button",
+        "id": 185,
+        "bounds": [
+          822,
+          264,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 1851,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "Set Seed",
+          "justify": "center",
+          "align": "middle",
+          "style": "H6"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 1852,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "label",
+        "id": 200,
+        "bounds": [
+          20,
+          382,
+          1120,
+          32
+        ],
+        "color": [
+          180,
+          230,
+          255,
+          255
+        ],
+        "text": "Enemy [1 / 6]: Turtwig (Lv. 10)",
+        "justify": "left",
+        "align": "middle",
+        "style": "H5"
+      },
+      {
+        "type": "button",
+        "id": 201,
+        "bounds": [
+          14,
+          424,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 2011,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "< Enemy",
+          "justify": "center",
+          "align": "middle",
+          "style": "H6"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 2012,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "button",
+        "id": 202,
+        "bounds": [
+          176,
+          424,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 2021,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "Enemy >",
+          "justify": "center",
+          "align": "middle",
+          "style": "H6"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 2022,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "button",
+        "id": 203,
+        "bounds": [
+          338,
+          424,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 2031,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "Lv -",
+          "justify": "center",
+          "align": "middle",
+          "style": "H6"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 2032,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "button",
+        "id": 204,
+        "bounds": [
+          500,
+          424,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 2041,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "Lv +",
+          "justify": "center",
+          "align": "middle",
+          "style": "H6"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 2042,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "button",
+        "id": 205,
+        "bounds": [
+          662,
+          424,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 2051,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "Species",
+          "justify": "center",
+          "align": "middle",
+          "style": "H6"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 2052,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "button",
+        "id": 206,
+        "bounds": [
+          824,
+          424,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 2061,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "+ Enemy",
+          "justify": "center",
+          "align": "middle",
+          "style": "H6"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 2062,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "button",
+        "id": 207,
+        "bounds": [
+          986,
+          424,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 2071,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "- Enemy",
+          "justify": "center",
+          "align": "middle",
+          "style": "H6"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 2072,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "button",
+        "id": 300,
+        "bounds": [
+          400,
+          560,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "highColor": [
+          160,
+          255,
+          160,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 3001,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "Save",
+          "justify": "center",
+          "align": "middle",
+          "style": "H5"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 3002,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      },
+      {
+        "type": "button",
+        "id": 301,
+        "bounds": [
+          602,
+          560,
+          158,
+          42
+        ],
+        "color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "highColor": [
+          255,
+          180,
+          180,
+          255
+        ],
+        "label": {
+          "type": "label",
+          "id": 3011,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "text": "Back",
+          "justify": "center",
+          "align": "middle",
+          "style": "H5"
+        },
+        "actor": {
+          "type": "actor",
+          "id": 3012,
+          "bounds": [
+            0,
+            0,
+            158,
+            42
+          ],
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "actor": "actors/button.actor"
+        }
+      }
+    ]
+  }
+}

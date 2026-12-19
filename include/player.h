@@ -7,8 +7,9 @@
 * @brief spawns a new Pokemon and sets it to the player
 * @param position the tile to spawn the Pokemon on
 * @param pokemonName name of the Pokemon species to spawn
+* @param lv the level of the Pokemon (between 1 and 100)
 */
-Entity* player_spawn(GFC_Vector3D position, const char* pokemonName);
+Entity* player_spawn(GFC_Vector3D position, const char* pokemonName, Uint8 lv);
 
 /**
 * @brief gets a pointer to the player and returns it

@@ -7,6 +7,7 @@
 
 #include "battle.h"
 #include "turn.h"
+#include "player.h"
 
 typedef struct
 {
@@ -130,6 +131,32 @@ BattleType battle_type_to_enum(const char* type)
 	if (!gfc_stricmp(type, "Dark")) return BT_DARK;
 	if (!gfc_stricmp(type, "Steel")) return BT_STEEL;
 	return BT_NONE;
+}
+
+GFC_Color battle_type_to_color(BattleType type)
+{
+	// this switch statement isn't as bad as undertale's dialogue (great work toby)
+	switch (type)
+	{
+		case BT_NORMAL: return BATTLE_COLOR_NORMAL;
+		case BT_FIRE: return BATTLE_COLOR_FIRE;
+		case BT_WATER: return BATTLE_COLOR_WATER;
+		case BT_GRASS: return BATTLE_COLOR_GRASS;
+		case BT_ELECTRIC: return BATTLE_COLOR_ELECTRIC;
+		case BT_ICE: return BATTLE_COLOR_ICE;
+		case BT_FIGHTING: return BATTLE_COLOR_FIGHTING;
+		case BT_POISON: return BATTLE_COLOR_POISON;
+		case BT_GROUND: return BATTLE_COLOR_GROUND;
+		case BT_FLYING: return BATTLE_COLOR_FLYING;
+		case BT_PSYCHIC: return BATTLE_COLOR_PSYCHIC;
+		case BT_BUG: return BATTLE_COLOR_BUG;
+		case BT_ROCK: return BATTLE_COLOR_ROCK;
+		case BT_GHOST: return BATTLE_COLOR_GHOST;
+		case BT_DRAGON: return BATTLE_COLOR_DRAGON;
+		case BT_DARK: return BATTLE_COLOR_DARK;
+		case BT_STEEL: return BATTLE_COLOR_STEEL;
+		default: return BATTLE_COLOR_NONE;
+	}
 }
 
 BattleCategory battle_category_to_enum(const char* category)
@@ -324,6 +351,7 @@ void battle_use_move(Entity* user, Entity* target, Uint8 moveIndex)
 	BattleMove* move;
 	float baseDamage, mult, atk, def, pow, logInt, acc, atkMod, defMod;
 	Sint16 finalDamage;
+	int xp;
 	Entity* statTarget;
 	const char* str;
 	GFC_Color colorModUser;
@@ -387,7 +415,7 @@ void battle_use_move(Entity* user, Entity* target, Uint8 moveIndex)
 			atk *= atkMod;
 			def *= defMod;
 			pow *= atkMod;
-			logInt = 10.0 * (user->level + (atk - def) / 8.0) + 500.0;
+			logInt = 10.0 * (user->lv + (atk - def) / 8.0) + 500.0;
 			if (logInt < 1.0) logInt = 1.0;
 			else if (logInt > 2047.0) logInt = 2047.0;
 			baseDamage = mult * (153.0 / 256.0) * (atk + pow) - def / 2.0 + 50.0 * log(logInt) - 311.0;
@@ -399,7 +427,12 @@ void battle_use_move(Entity* user, Entity* target, Uint8 moveIndex)
 				target->hp -= finalDamage;
 				if (target->hp <= 0)
 				{
-					if (target->team) message_printf_color(colorModUser, "%s was defeated!", target->name);
+					if (target->team)
+					{
+						message_printf_color(colorModUser, "%s was defeated!", target->name);
+						xp = target->xpYield + floor((target->xpYield * (target->lv - 1)) / 10);
+						turn_give_player_team_xp(xp);
+					}
 					else message_printf_color(colorModUser, "Oh no! %s was defeated!", target->name);
 					entity_free(target);
 					return;

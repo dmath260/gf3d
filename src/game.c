@@ -25,15 +25,17 @@
 #include "gf3d_swapchain.h"
 #include "gf3d_mesh.h"
 
+#include "pmd.h"
+#include "pmd_ui.h"
+#include "player.h"
+#include "main_menu.h"
 #include "model.h"
 #include "entity.h"
-#include "pokemon.h"
-#include "player.h"
 #include "level.h"
-#include "item.h"
 #include "draw_3d.h"
 #include "turn.h"
 #include "battle.h"
+#include "light.h"
 
 extern int __DEBUG;
 
@@ -54,12 +56,7 @@ int main(int argc,char *argv[])
 {
     //local variables
     Level* level;
-    GFC_TextLine text;
     Entity* player;
-    Uint8 i;
-    Sprite* textBG;
-    GFC_Color textBGColor, textHPColor;
-    char arrows[4];
     //initialization    
     parse_arguments(argc,argv);
     init_logger("gf3d.log",0);
@@ -72,42 +69,27 @@ int main(int argc,char *argv[])
     gf3d_vgraphics_init("config/setup.cfg");
     draw_3d_init();
     gf2d_draw_manager_init(1000);
+    gf3d_armature_system_init(1000);
     gfc_sound_init_config("config/audio.cfg");
     gf2d_font_init("config/font.cfg");
     gf2d_actor_init(1000);
     gf2d_windows_init(128, "config/windows.cfg");
-    gfc_config_def_load("defs/item.json");
     gfc_config_def_load("defs/pokemon.json");
+    gfc_config_def_load("defs/pokemonStats.json");
     gfc_config_def_load("defs/move.json");
     gfc_config_def_load("defs/type.json");
-    gfc_config_def_load("defs/stat.json");
+    gfc_config_def_load("defs/statChanges.json");
     entity_init(1000);
     turn_init(5, 20, 1000);
     battle_init();
+    light_init();
     
     //game init
-    srand(SDL_GetTicks());
     slog_sync();
     gf2d_mouse_load("actors/mouse.actor");
-    level = level_load("levels/testlevel.json");
-    player_spawn(gfc_vector3d(36, 28, 0), "Mudkip");
-    pokemon_spawn(gfc_vector3d(37, 28, 0), "Treecko", 0);
-    pokemon_spawn(gfc_vector3d(35, 28, 0), "Torchic", 0);
-    pokemon_spawn(gfc_vector3d(36, 27, 0), "Pikachu (M)", 0);
-    pokemon_spawn(gfc_vector3d(37, 27, 0), "Skitty", 0);
-    pokemon_enemy_spawn_random();
-    pokemon_enemy_spawn_random();
-    pokemon_enemy_spawn_random();
-    textBG = gf2d_sprite_load("images/text_bg.png", 200, 160, 1);
-    textBGColor = gfc_color8(0, 0, 64, 255);
-    arrows[0] = '^';
-    arrows[1] = '>';
-    arrows[2] = 'v';
-    arrows[3] = '<';
-
-    // consider adding a scroll bar? if so, increase ttl again
-    window_message_buffer(5, 500, GFC_COLOR_WHITE, FT_H6);
-    message_buffer_set_latest_mode(1);
+    stat_list();
+    move_list();
+    main_menu();
 
     // main game loop    
     while(!_done)
@@ -119,66 +101,44 @@ int main(int argc,char *argv[])
 
         // camera updates
 
-        // thinks
-        entity_system_think();
+        if (!gf2d_window_get_by_name("menus/alert_menu.json"))
+        {
+            // thinks
+            entity_system_think();
 
-        // entity updates
-        entity_system_update();
+            // entity updates
+            entity_system_update();
+        }
+
+        light_update();
 
         // start draw
         gf3d_vgraphics_render_start();
         player = player_get_the();
-
+        
         // 3D draws
-        level_draw(level);
+        level = level_get_the();
+        if (level) level_draw(level);
         entity_system_draw();
 
         // 2D draws
-        if (player)
-        {
-            snprintf(text, sizeof(GFC_TextLine), "%i/%i HP", player->hp, player->maxHP);
-            if ((float)(player->hp) / player->maxHP <= 0.25) textHPColor = GFC_COLOR_RED;
-            else if ((float)(player->hp) / player->maxHP <= 0.5) textHPColor = GFC_COLOR_YELLOW;
-            else textHPColor = GFC_COLOR_DARKGREEN;
-            gf2d_font_draw_line_tag(text, FT_H1, textHPColor, gfc_vector2d(10, 10));
-            if (gfc_input_command_down("show_moves") && !turn_anybody_moving())
-            {
-                gf2d_sprite_draw(
-                    textBG,
-                    gfc_vector2d(540, 280),
-                    NULL,
-                    NULL,
-                    NULL,
-                    NULL,
-                    &textBGColor,
-                    NULL,
-                    0
-                );
-                for (i = 0; i < 4; i++)
-                {
-                    snprintf(
-                        text,
-                        sizeof(GFC_TextLine),
-                        "%c %s %i/%i PP",
-                        arrows[i],
-                        player->moves[i]->name,
-                        player->currentPP[i],
-                        player->moves[i]->maxPP
-                    );
-                    gf2d_font_draw_line_tag(
-                        text,
-                        FT_H6,
-                        GFC_COLOR_WHITE,
-                        gfc_vector2d(550, 292 + 40 * i)
-                    );
-                }
-            }
-        }
+        pmd_ui_draw();
         gf2d_windows_draw_all();
         gf2d_mouse_draw();
 
         gf3d_vgraphics_render_end();
-        if (!player || gfc_input_command_down("exit"))_done = 1; // exit condition
+        if (!main_menu_is_open() && !_done)
+        {
+            if (gfc_input_command_pressed("exit"))
+            {
+                pmd_cleanup();
+            }
+            else if (!player)
+            {
+                pmd_defeat();
+            }
+        }
+
         game_frame_delay();
     }    
     vkDeviceWaitIdle(gf3d_vgraphics_get_default_logical_device());    

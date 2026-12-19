@@ -9,6 +9,7 @@ typedef struct Entity_S
 	Uint8 _inuse;
 	Model* model;
 	GFC_TextWord name;
+	GFC_TextWord id;
 	GFC_Vector3D position;
 	GFC_Vector2D positionTile;
 	GFC_Vector3D thinkPos;
@@ -16,6 +17,8 @@ typedef struct Entity_S
 	GFC_Vector3D rotation;
 	GFC_Vector3D scale;
 	GFC_Matrix4 mat;
+	Uint8 frame;
+	float frameTimer;
 
 	GFC_Box bounds;
 
@@ -26,7 +29,10 @@ typedef struct Entity_S
 	Uint8 team;
 	BattleType type1;
 	BattleType type2;
-	Uint8 level;
+	int xp;
+	int nextLevelXP;
+	Uint8 xpYield;
+	Uint8 lv;
 	int hp;
 	int maxHP;
 	Uint8 attack;
@@ -87,5 +93,10 @@ int entity_move_check(Entity* self, GFC_Vector3D offset);
 * @brief queue renders on all active entities
 */
 void entity_system_draw();
+
+/**
+* @brief deletes all existing entities, but does not free the entity list
+*/
+void entity_reset_all();
 
 #endif

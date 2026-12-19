@@ -60,5 +60,9 @@ void message_buffer_bubble();
  */
 void message_buffer_set_position(GFC_Vector2D position);
 
+/**
+* @brief frees the message buffer from another window
+*/
+int message_buffer_free_external();
 
 #endif

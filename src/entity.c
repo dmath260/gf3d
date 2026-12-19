@@ -1,5 +1,7 @@
 #include "simple_logger.h"
 
+#include "gf2d_message_buffer.h"
+
 #include "entity.h"
 #include "level.h"
 #include "draw_3d.h"
@@ -71,11 +73,49 @@ void entity_free(Entity* ent)
 
 void entity_think(Entity* self)
 {
-	if (!self || !self->_inuse || (self->team < 2 && !turn_is_my(self))) return;
-	if (self->think)
+	Uint8 i, changed;
+	int trap;
+	Level* level;
+	GFC_Color color;
+	if (!self || !self->_inuse) return;
+	if (self->model->armature)
+	{
+		self->frameTimer += 1.0f;
+		if (self->frameTimer >= 2.0f)
+		{
+			self->frameTimer = 0.0f;
+			if (self->model->armature->maxFrames > 0)
+			{
+				self->frame = (self->frame + 1) % self->model->armature->maxFrames;
+			}
+		}
+	}
+	if ((self->team > 2 || turn_is_my(self)) && self->think)
 	{
 		if (self->think(self) == 1)
 		{
+			if (!self->team)
+			{
+				level = level_get_the();
+				trap = level_is_tile_trap(level, self->thinkPosTile);
+				if (trap == 6)
+				{
+					changed = 0;
+					if (self == player_get_the()) color = GFC_COLOR_YELLOW;
+					else color = GFC_COLOR_GREEN;
+					message_new("A Wonder Tile has been activated!");
+					for (i = 0; i < 6; i++)
+					{
+						if (self->statChanges[i] != 10)
+						{
+							changed = 1;
+							self->statChanges[i] = 10;
+						}
+					}
+					if (changed) message_printf_color(color, "%s's stats returned to normal.", self->name);
+					else message_printf_color(color, "%s's stats didn't change.", self->name);
+				}
+			}
 			turn_increment(self);
 			return;
 		}
@@ -159,13 +199,15 @@ void entity_draw(Entity* ent)
 {
 	GFC_Color colorMod;
 	GFC_Box aabb;
+	LightUBO light_ubo;
 	if (!ent || !ent->_inuse) return;
 	if (ent->draw)
 	{
 		if (ent->draw(ent) == 1) return;
 	}
 	gfc_matrix4_from_vectors(ent->mat, ent->position, ent->rotation, ent->scale);
-	model_queue_render(ent->model, ent->mat, ent->colorMod);
+	light_ubo = gf3d_light_get_global_lights_ubo();
+	model_draw(ent->model, ent->mat, ent->colorMod, &light_ubo, ent->frame, 0, GFC_COLOR_WHITE);
 	aabb = ent->bounds;
 	aabb.x *= ent->scale.x;
 	aabb.y *= ent->scale.y;
@@ -188,6 +230,16 @@ void entity_system_draw()
 	{
 		if (!entity_manager.entityList[i]._inuse) continue;
 		entity_draw(&entity_manager.entityList[i]);
+	}
+}
+
+void entity_reset_all()
+{
+	int i;
+	if (!entity_manager.entityList) return;
+	for (i = 0; i < entity_manager.maxEnts; i++)
+	{
+		entity_free(&entity_manager.entityList[i]);
 	}
 }
 

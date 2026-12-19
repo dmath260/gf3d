@@ -50,7 +50,7 @@ void light_update() {
     if (tile_idx == -1) return;
     z = level->tileDim * 3;
 
-    if (level->tileMap[tile_idx] == 2) {
+    if (level->tileMap[tile_idx] >= 2) {
         bounds = level_get_room_bounds(level, player->position);
         bounds.x = (bounds.x - 1) * level->tileDim;
         bounds.y = (bounds.y - 1) * level->tileDim;

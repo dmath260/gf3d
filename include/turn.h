@@ -12,6 +12,12 @@
 void turn_init(Uint8 maxPlayers, Uint8 maxEnts, Uint16 maxTurns);
 
 /**
+ * @brief gets the maximum number of entities tracked by the turn system
+ * @return maxEnts, as configured in turn_init
+ */
+Uint8 turn_get_max_ents();
+
+/**
 * @brief adds an entity to the turn order
 * @param ent the entity to add
 * @return 1 on success, 0 on failure

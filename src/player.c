@@ -8,6 +8,7 @@
 #include "level.h"
 #include "turn.h"
 #include "battle.h"
+#include "pmd.h"
 
 static Entity* thePlayer = NULL;
 Uint32 swapFrame = 0;
@@ -227,8 +228,8 @@ int player_think(Entity* self)
 		switch (trap)
 		{
 			case 7:
-				slog("Implement stairs later");
-				break;
+				pmd_next_floor();
+				return 0;
 			case 4:
 				if (!random) message_new("A Spiky Trap has been activated!");
 				// be nice and don't kill the player bc I don't want to deal with that outcome

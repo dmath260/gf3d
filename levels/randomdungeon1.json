@@ -1,0 +1,195 @@
+{
+  "dungeon": {
+    "sky": "models/sky.model",
+    "tile": "models/tile.model",
+    "wall": "models/wall.model",
+    "music": "sounds/music/sanctuary.ogg",
+    "floors": [
+      {
+        "layout": 7,
+        "floorConnectivity": 3,
+        "extraHallwayDensity": 1,
+        "roomDensity": 2,
+        "allowDeadEnds": false,
+        "darkness": 6,
+        "initialEnemyDensity": 2,
+        "trapDensity": 3,
+        "seed": 0,
+        "enemies": [
+          {
+            "name": "Turtwig",
+            "level": 5
+          },
+          {
+            "name": "Chimchar",
+            "level": 5
+          },
+          {
+            "name": "Piplup",
+            "level": 5
+          },
+          {
+            "name": "Bidoof",
+            "level": 5
+          },
+          {
+            "name": "Shinx",
+            "level": 5
+          },
+          {
+            "name": "Buizel (M)",
+            "level": 5
+          }
+        ]
+      },
+      {
+        "layout": 6,
+        "floorConnectivity": 6,
+        "extraHallwayDensity": 2,
+        "roomDensity": 4,
+        "allowDeadEnds": false,
+        "darkness": 6,
+        "initialEnemyDensity": 3,
+        "trapDensity": 4,
+        "seed": 0,
+        "enemies": [
+          {
+            "name": "Turtwig",
+            "level": 6
+          },
+          {
+            "name": "Chimchar",
+            "level": 6
+          },
+          {
+            "name": "Piplup",
+            "level": 6
+          },
+          {
+            "name": "Bidoof",
+            "level": 6
+          },
+          {
+            "name": "Shinx",
+            "level": 6
+          },
+          {
+            "name": "Buizel (M)",
+            "level": 6
+          }
+        ]
+      },
+      {
+        "layout": 1,
+        "floorConnectivity": 9,
+        "extraHallwayDensity": 3,
+        "roomDensity": 6,
+        "allowDeadEnds": true,
+        "darkness": 6,
+        "initialEnemyDensity": 4,
+        "trapDensity": 5,
+        "seed": 0,
+        "enemies": [
+          {
+            "name": "Turtwig",
+            "level": 7
+          },
+          {
+            "name": "Chimchar",
+            "level": 7
+          },
+          {
+            "name": "Piplup",
+            "level": 7
+          },
+          {
+            "name": "Bidoof",
+            "level": 7
+          },
+          {
+            "name": "Shinx",
+            "level": 7
+          },
+          {
+            "name": "Buizel (M)",
+            "level": 7
+          }
+        ]
+      },
+      {
+        "layout": 11,
+        "floorConnectivity": 12,
+        "extraHallwayDensity": 4,
+        "roomDensity": 4,
+        "allowDeadEnds": true,
+        "darkness": 6,
+        "initialEnemyDensity": 5,
+        "trapDensity": 6,
+        "seed": 0,
+        "enemies": [
+          {
+            "name": "Turtwig",
+            "level": 8
+          },
+          {
+            "name": "Chimchar",
+            "level": 8
+          },
+          {
+            "name": "Piplup",
+            "level": 8
+          },
+          {
+            "name": "Bidoof",
+            "level": 8
+          },
+          {
+            "name": "Shinx",
+            "level": 8
+          },
+          {
+            "name": "Buizel (M)",
+            "level": 8
+          }
+        ]
+      },
+      {
+        "layout": 10,
+        "floorConnectivity": 15,
+        "extraHallwayDensity": 5,
+        "roomDensity": 2,
+        "allowDeadEnds": true,
+        "darkness": 6,
+        "initialEnemyDensity": 6,
+        "trapDensity": 7,
+        "seed": 0,
+        "enemies": [
+          {
+            "name": "Turtwig",
+            "level": 9
+          },
+          {
+            "name": "Chimchar",
+            "level": 9
+          },
+          {
+            "name": "Piplup",
+            "level": 9
+          },
+          {
+            "name": "Bidoof",
+            "level": 9
+          },
+          {
+            "name": "Shinx",
+            "level": 9
+          },
+          {
+            "name": "Buizel (M)",
+            "level": 9
+          }
+        ]
+      }
+    ]
+  }
+}

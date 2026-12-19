@@ -62,7 +62,7 @@ void onFileLoadOk(void *Data)
 
 void main_menu_start_new_game()
 {
-    pmd_start("levels/testlevel.json");
+    pmd_start("levels/randomdungeon1.json");
 }
 
 Uint8 main_menu_is_open()

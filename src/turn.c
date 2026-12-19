@@ -46,6 +46,11 @@ void turn_init(Uint8 maxPlayers, Uint8 maxEnts, Uint16 maxTurns)
 	atexit(turn_close);
 }
 
+Uint8 turn_get_max_ents()
+{
+	return turn_manager.maxEnts;
+}
+
 Uint8 turn_order_add(Entity* ent)
 {
 	Uint16 i;
@@ -87,7 +92,7 @@ Uint8 turn_increment(Entity* ent)
 	{
 		if (!turn_manager.turnOrder[i])
 		{
-			if (i >= turn_manager.maxPlayers && gfc_random() * 200 < 1)
+			if (i >= turn_manager.maxPlayers && gfc_random() * 500 < 1)
 			{
 				pokemon_enemy_spawn_random();
 			}

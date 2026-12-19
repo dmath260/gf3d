@@ -101,11 +101,15 @@ int main(int argc,char *argv[])
 
         // camera updates
 
-        // thinks
-        entity_system_think();
+        if (!gf2d_window_get_by_name("menus/alert_menu.json"))
+        {
+            // thinks
+            entity_system_think();
 
-        // entity updates
-        entity_system_update();
+            // entity updates
+            entity_system_update();
+        }
+
         light_update();
 
         // start draw
@@ -123,7 +127,18 @@ int main(int argc,char *argv[])
         gf2d_mouse_draw();
 
         gf3d_vgraphics_render_end();
-        if (!main_menu_is_open() && !_done && (!player || gfc_input_command_pressed("exit"))) pmd_cleanup();
+        if (!main_menu_is_open() && !_done)
+        {
+            if (gfc_input_command_pressed("exit"))
+            {
+                pmd_cleanup();
+            }
+            else if (!player)
+            {
+                pmd_defeat();
+            }
+        }
+
         game_frame_delay();
     }    
     vkDeviceWaitIdle(gf3d_vgraphics_get_default_logical_device());    

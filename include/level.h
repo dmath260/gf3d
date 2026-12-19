@@ -45,9 +45,21 @@ Uint8 level_bounds_check(Level* level, GFC_Box aabb);
 
 Level* level_new();
 
+/**
+* @brief bakes all tiles that use a given model
+* @param src the source model to bake
+* @param offsets list of coordinates for each instance of the model
+* @param count the number of instances of the model to bake
+* @param name the name of the baked model once finished
+* @return combined baked model or NULL on failure
+*/
+Model* level_bake_single_model(Model* src, GFC_Vector3D* offsets, Uint32 count, const char* name);
+
 Level* level_load(const char* filename);
 
 Level* level_get_the();
+
+void level_set_the(Level* level);
 
 GFC_Vector2I level_get_tile_size();
 

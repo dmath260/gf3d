@@ -757,5 +757,8 @@
     <None Include="..\defs\pokemonStats.json">
       <Filter>Resource Files\Defs</Filter>
     </None>
+    <None Include="..\levels\randomdungeon1.json">
+      <Filter>Resource Files\Level</Filter>
+    </None>
   </ItemGroup>
 </Project>

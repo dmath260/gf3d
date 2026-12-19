@@ -386,6 +386,29 @@ Level* level_get_the()
 	return theLevel;
 }
 
+void level_set_the(Level* level)
+{
+	Level* old_level;
+
+	if (!level) return;
+
+	old_level = theLevel;
+	if (old_level && old_level != level)
+	{
+		if (!level->backgroundMusic &&
+			old_level->backgroundMusic &&
+			gfc_line_cmp(old_level->musicFile, level->musicFile) == 0)
+		{
+			level->backgroundMusic = old_level->backgroundMusic;
+			old_level->backgroundMusic = NULL;
+		}
+		level_free(old_level);
+	}
+
+	theLevel = level;
+	tileSize = level->tileSize;
+}
+
 GFC_Vector2I level_get_tile_size()
 {
 	return tileSize;
@@ -406,8 +429,11 @@ void level_free(Level* level)
 		if (level->bakedTraps[i]) model_free(level->bakedTraps[i]);
 	}
 	free(level->bakedTraps);
-	Mix_HaltMusic();
-	Mix_FreeMusic(level->backgroundMusic);
+	if (level->backgroundMusic)
+	{
+		Mix_HaltMusic();
+		Mix_FreeMusic(level->backgroundMusic);
+	}
 	sj_free(level->json);
 	free(level->tileMap);
 	free(level->trapMap);

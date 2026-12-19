@@ -26,10 +26,11 @@ typedef struct
 typedef struct
 {
     GFC_Color   defaultColor;
-    int         bufferCount;// how many messages can be displayed at once
-    Uint32      ttl;        // how long each message will be given to live
-    Uint8       latest;     // if true, prioritize latest messages
-    GFC_List   *messages;   // text buffers for the messages
+    int         bufferCount;  // how many messages can be displayed at once
+    Uint32      ttl;          // how long each message will be given to live
+    Uint8       latest;       // if true, prioritize latest messages
+    int         scrollOffset; // 0 = bottom (newest messages)
+    GFC_List   *messages;     // text buffers for the messages
 }MessageBufferData;
 
 static Window *MessageWindow = NULL; // WE ARE A SINGLETON
@@ -61,60 +62,44 @@ int message_buffer_free(Window *win)
 
 int message_buffer_free_external()
 {
-    if (!MessageWindow) return 0;
-    gf2d_window_free(MessageWindow);
+    if (MessageWindow) gf2d_window_free(MessageWindow);
+    return 0;
 }
 
 int message_buffer_update(Window *win,GFC_List *updateGFC_List)
 {
-    int i,count,d;
+    int i,count,d,maxScroll;
     Message *message;
     Element *e;
     MessageBufferData *data;
     if (!win)return 0;
     data = win->data;
     count = gfc_list_get_count(data->messages);
-    // clean up old messages
-    for (i = count -1; i >= 0; i--)
-    {
-        message = gfc_list_get_nth(data->messages,i);
-        if (!message)continue;
-        message->ttl--;
-        if (message->ttl <= 0)
-        {
-            gfc_list_delete_nth(data->messages,i);
-            free(message);
-        }
-    }
+
+    if (gfc_input_command_pressed("scroll_up") && !gfc_input_command_down("show_moves"))
+        data->scrollOffset++;
+    if (gfc_input_command_pressed("scroll_down") && !gfc_input_command_down("show_moves"))
+        data->scrollOffset--;
+    maxScroll = count - data->bufferCount;
+    if (maxScroll < 0) maxScroll = 0;
+    if (data->scrollOffset > maxScroll) data->scrollOffset = maxScroll;
+    if (data->scrollOffset < 0) data->scrollOffset = 0;
+
     //reset labels
     for (i = 0; i < data->bufferCount; i++)
     {
         gf2d_element_label_set_text(gf2d_window_get_element_by_id(win,50+i)," ");
     }
     //populate labels
-    count = gfc_list_get_count(data->messages);
-    if ((data->latest)&&(count > data->bufferCount))
+
+    d = maxScroll - data->scrollOffset;
+    for (i = 0; i < MIN(count, data->bufferCount); i++)
     {
-        d = count - data->bufferCount;
-        for (i = 0;i < data->bufferCount;i++)
-        {
-            message = gfc_list_get_nth(data->messages,i+d);
-            if (!message)continue;
-            e = gf2d_window_get_element_by_id(win,50+i);
-            gf2d_element_label_set_text(e,message->text);
-            gfc_color_copy(e->color,message->color);
-        }
-    }
-    else
-    {
-        for (i = 0;i < MIN(count,data->bufferCount);i++)
-        {
-            message = gfc_list_get_nth(data->messages,i);
-            if (!message)continue;
-            e = gf2d_window_get_element_by_id(win,50+i);
-            gf2d_element_label_set_text(e,message->text);
-            gfc_color_copy(e->color,message->color);
-        }
+        message = gfc_list_get_nth(data->messages, i + d);
+        if (!message)continue;
+        e = gf2d_window_get_element_by_id(win, 50 + i);
+        gf2d_element_label_set_text(e, message->text);
+        gfc_color_copy(e->color, message->color);
     }
     return 0;
 }
@@ -219,6 +204,7 @@ void message_new_color(const char *newMessage,GFC_Color color)
     message->ttl = data->ttl;
     gfc_line_cpy(message->text,newMessage);
     gfc_list_append(data->messages,message);
+    data->scrollOffset = 0;
 }
 
 

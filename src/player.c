@@ -116,7 +116,7 @@ int player_think(Entity* self)
 			self->thinkPosTile.y - self->dir.y
 		);
 		target = level->entityMap[idx_new];
-		if (gfc_input_command_pressed("pan_up"))
+		if (gfc_input_command_pressed("scroll_up"))
 		{
 			idx_new = 0;
 		}
@@ -124,7 +124,7 @@ int player_think(Entity* self)
 		{
 			idx_new = 1;
 		}
-		else if (gfc_input_command_pressed("pan_down"))
+		else if (gfc_input_command_pressed("scroll_down"))
 		{
 			idx_new = 2;
 		}

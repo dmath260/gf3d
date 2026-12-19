@@ -1,6 +1,8 @@
 #include "simple_logger.h"
 #include "simple_json.h"
 
+#include "gfc_input.h"
+
 #include "gf3d_obj_load.h"
 #include "gf3d_lights.h"
 
@@ -52,7 +54,10 @@ Model* level_bake_single_model(Model* src, GFC_Vector3D* offsets, Uint32 count, 
 	if (!out) return NULL;
 	gfc_line_cpy(out->filename, name);
 
-	if (src->texture) { out->texture = src->texture; out->texture->_refcount++; }
+	if (src->texture) {
+		out->texture = src->texture;
+		out->texture->_refcount++;
+	}
 	if ((src->textures) && (src->textureCount > 0))
 	{
 		out->textureCount = src->textureCount;
@@ -63,7 +68,10 @@ Model* level_bake_single_model(Model* src, GFC_Vector3D* offsets, Uint32 count, 
 			if (out->textures[i]) out->textures[i]->_refcount++;
 		}
 	}
-	if (src->material) { out->material = src->material; out->material->_refCount++; }
+	if (src->material) {
+		out->material = src->material;
+		out->material->_refCount++;
+	}
 
 	dstMesh = gf3d_mesh_new();
 	gfc_line_cpy(dstMesh->filename, name);
@@ -83,7 +91,7 @@ Model* level_bake_single_model(Model* src, GFC_Vector3D* offsets, Uint32 count, 
 		dstPrim->objData->face_count = totalFaces;
 		dstPrim->objData->faceVertices = (Vertex*)gfc_allocate_array(sizeof(Vertex), totalVerts);
 		dstPrim->objData->outFace = (Face*)gfc_allocate_array(sizeof(Face), totalFaces);
-
+		
 		vCursor = 0;
 		fCursor = 0;
 		for (i = 0; i != count; i++)
@@ -117,8 +125,12 @@ Level* level_load(const char* filename)
 	SJson* json, *data, *ent, *rows, *tiles, *tile;
 	const char* str;
 	Level* level;
-	int i, j, index, enemyCount;
+	int i, j, index, enemyCount, maxCount;
 	Uint8 lv;
+	GFC_Vector3D* tileOffsets, *wallOffsets, **trapOffsets;
+	Uint32 tileCount, wallCount, *trapCounts, trap;
+	Model* trapModel;
+	GFC_TextLine trapPath;
 
 	json = sj_load(filename);
 	if (!json)
@@ -236,6 +248,44 @@ Level* level_load(const char* filename)
 			sj_get_uint8_value(tile, &level->tileMap[index]);
 		}
 	}
+
+	rows = sj_object_get_value(data, "traps");
+	if (sj_array_count(rows) != tileSize.y)
+	{
+		level_free(level);
+		sj_free(json);
+		return NULL;
+	}
+
+	tiles = sj_array_nth(rows, 0);
+	if (sj_array_count(tiles) != tileSize.x)
+	{
+		level_free(level);
+		sj_free(json);
+		return NULL;
+	}
+
+	level->trapMap = gfc_allocate_array(sizeof(int), tileSize.x * tileSize.y);
+	if (!level->trapMap)
+	{
+		level_free(level);
+		sj_free(json);
+		return NULL;
+	}
+
+	for (j = 0; j < tileSize.y; j++)
+	{
+		tiles = sj_array_get_nth(rows, j);
+		if (!tiles) continue;
+		for (i = 0; i < tileSize.x; i++)
+		{
+			tile = sj_array_get_nth(tiles, i);
+			if (!tile) continue;
+			index = level_get_tile_index(level, i, j);
+			if (index == -1) continue;
+			sj_get_integer_value(tile, &level->trapMap[index]);
+		}
+	}
 	
 	level->entityMap = gfc_allocate_array(sizeof(Entity *), tileSize.x * tileSize.y);
 	if (!level->entityMap)
@@ -254,25 +304,33 @@ Level* level_load(const char* filename)
 		40
 	);
 
-	/*
-	for (i = 0; i < tileSize.x; i++)
-	{
-		for (j = 0; j < tileSize.y; j++)
-		{
-			slog("(%i, %i): %i", i, j, level->tileMap[level_get_tile_index(level, i, j)]);
-		}
-	}
-	*/
-
-	int maxCount = (tileSize.x + 16) * (tileSize.y + 10);
-	GFC_Vector3D* tileOffsets = gfc_allocate_array(sizeof(GFC_Vector3D), maxCount);
-	GFC_Vector3D* wallOffsets = gfc_allocate_array(sizeof(GFC_Vector3D), maxCount);
-	Uint32 tileCount = 0, wallCount = 0;
+	maxCount = (tileSize.x + 16) * (tileSize.y + 10);
+	tileOffsets = gfc_allocate_array(sizeof(GFC_Vector3D), maxCount);
+	wallOffsets = gfc_allocate_array(sizeof(GFC_Vector3D), maxCount);
+	trapOffsets = gfc_allocate_array(sizeof(GFC_Vector3D *), 7);
+	trapCounts = gfc_allocate_array(sizeof(Uint32), 7);
+	for (i = 0; i < 7; i++) trapCounts[i] = 0;
+	tileCount = 0;
+	wallCount = 0;
+	for (i = 0; i < 7; i++) trapOffsets[i] = gfc_allocate_array(sizeof(GFC_Vector3D*), maxCount);
 
 	for (i = -8; i != tileSize.x + 8; i++)
 	{
 		for (j = -5; j != tileSize.y + 5; j++)
 		{
+			if (!(i < 0 || j < 0 || level_get_tile_index(level, i, j) == -1) &&
+				level->trapMap[level_get_tile_index(level, i, j)] > 0)
+			{
+				trap = level->trapMap[level_get_tile_index(level, i, j)] - 1;
+				if (trap >= 5 || gfc_input_command_down("show_traps"))
+				{
+					trapOffsets[trap][trapCounts[trap]++] = gfc_vector3d(
+						level->tileDim * i + level->tileDim / 2,
+						level->tileDim * j + level->tileDim / 2,
+						-16);
+					continue;
+				}
+			}
 			tileOffsets[tileCount++] = gfc_vector3d(
 				level->tileDim * i + level->tileDim / 2,
 				level->tileDim * j + level->tileDim / 2,
@@ -289,8 +347,22 @@ Level* level_load(const char* filename)
 	}
 	level->bakedTiles = level_bake_single_model(level->tile, tileOffsets, tileCount, "baked_tiles");
 	level->bakedWalls = level_bake_single_model(level->wall, wallOffsets, wallCount, "baked_walls");
+	level->bakedTraps = gfc_allocate_array(sizeof(Model *), 7);
+	for (i = 0; i < 7; i++)
+	{
+		if (trapCounts[i] > 0)
+		{
+			if (i == 6) gfc_line_cpy(trapPath, "models/traps/stairs.model");
+			else sprintf(trapPath, "models/traps/trap%i.model", i + 1);
+			trapModel = model_load(trapPath);
+			level->bakedTraps[i] = level_bake_single_model(trapModel, trapOffsets[i], trapCounts[i], "baked_traps");
+		}
+		free(trapOffsets[i]);
+	}
 	free(tileOffsets);
 	free(wallOffsets);
+	free(trapOffsets);
+	free(trapCounts);
 
 	str = sj_object_get_string(data, "music");
 	if (str)
@@ -321,6 +393,7 @@ GFC_Vector2I level_get_tile_size()
 
 void level_free(Level* level)
 {
+	int i;
 	if (!level) return;
 	model_free(level->sky);
 	model_free(level->terrain);
@@ -328,10 +401,16 @@ void level_free(Level* level)
 	model_free(level->wall);
 	model_free(level->bakedTiles);
 	model_free(level->bakedWalls);
+	for (i = 0; i < 7; i++)
+	{
+		if (level->bakedTraps[i]) model_free(level->bakedTraps[i]);
+	}
+	free(level->bakedTraps);
 	Mix_HaltMusic();
 	Mix_FreeMusic(level->backgroundMusic);
 	sj_free(level->json);
 	free(level->tileMap);
+	free(level->trapMap);
 	free(level->entityMap);
 	free(level->enemyList);
 	free(level->enemyLevels);
@@ -343,12 +422,20 @@ void level_draw(Level* level)
 {
 	GFC_Matrix4 id;
 	LightUBO light_ubo;
+	int i;
 	if (!level) return;
 	light_ubo = gf3d_light_get_global_lights_ubo();
 	gfc_matrix4_identity(id);
 	model_draw_sky(level->sky, id, GFC_COLOR_WHITE);
 	if (level->bakedTiles) model_draw(level->bakedTiles, id, GFC_COLOR_WHITE, &light_ubo, 0, 0, GFC_COLOR_WHITE);
 	if (level->bakedWalls) model_draw(level->bakedWalls, id, GFC_COLOR_WHITE, &light_ubo, 0, 0, GFC_COLOR_WHITE);
+	if (level->bakedTraps)
+	{
+		for (i = 0; i < 7; i++) {
+			if (level->bakedTraps[i])
+				model_draw(level->bakedTraps[i], id, GFC_COLOR_WHITE, &light_ubo, 0, 0, GFC_COLOR_WHITE);
+		}
+	}
 }
 
 
@@ -373,8 +460,17 @@ Uint8 level_is_tile_free(Level* level, GFC_Vector2D tile)
 	if (!level) return 0;
 	idx = level_get_tile_index(level, tile.x, tile.y);
 	if (idx == -1) return 0;
-	if (!level->tileMap[idx] || level->entityMap[idx]) return 0;
+	if (!level->tileMap[idx] || level->entityMap[idx] || level->trapMap[idx]) return 0;
 	return 1;
+}
+
+int level_is_tile_trap(Level* level, GFC_Vector2D tile)
+{
+	Sint32 idx;
+	if (!level) return -1;
+	idx = level_get_tile_index(level, tile.x, tile.y);
+	if (idx == -1) return -1;
+	return level->trapMap[idx];
 }
 
 GFC_Rect level_get_room_bounds(Level* level, GFC_Vector3D pos)

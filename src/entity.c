@@ -1,5 +1,7 @@
 #include "simple_logger.h"
 
+#include "gf2d_message_buffer.h"
+
 #include "entity.h"
 #include "level.h"
 #include "draw_3d.h"
@@ -71,6 +73,10 @@ void entity_free(Entity* ent)
 
 void entity_think(Entity* self)
 {
+	Uint8 i, changed;
+	int trap;
+	Level* level;
+	GFC_Color color;
 	if (!self || !self->_inuse) return;
 	if (self->model->armature)
 	{
@@ -88,6 +94,28 @@ void entity_think(Entity* self)
 	{
 		if (self->think(self) == 1)
 		{
+			if (!self->team)
+			{
+				level = level_get_the();
+				trap = level_is_tile_trap(level, self->thinkPosTile);
+				if (trap == 6)
+				{
+					changed = 0;
+					if (self == player_get_the()) color = GFC_COLOR_YELLOW;
+					else color = GFC_COLOR_GREEN;
+					message_new("A Wonder Tile has been activated!");
+					for (i = 0; i < 6; i++)
+					{
+						if (self->statChanges[i] != 10)
+						{
+							changed = 1;
+							self->statChanges[i] = 10;
+						}
+					}
+					if (changed) message_printf_color(color, "%s's stats returned to normal.", self->name);
+					else message_printf_color(color, "%s's stats didn't change.", self->name);
+				}
+			}
 			turn_increment(self);
 			return;
 		}

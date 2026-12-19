@@ -21,12 +21,14 @@ typedef struct
 	GFC_TextLine wallFile;
 	Model* bakedTiles;
 	Model* bakedWalls;
+	Model** bakedTraps;
 	Uint8 lightRange;
 	GFC_Box bounds; //don't let anything leave this
 	Mix_Music* backgroundMusic;
 	GFC_TextLine musicFile;
 	SJson* json; // keep the json around in case we need to reference it
 	Uint8* tileMap;
+	int* trapMap;
 	Entity** entityMap;
 	GFC_Vector2I tileSize; // how many tiles wide and tall
 	GFC_TextWord* enemyList;
@@ -71,12 +73,20 @@ Sint32 level_get_tile_index(Level* level, Uint16 x, Uint16 y);
 GFC_Vector2D level_coords_to_tile(Level* level, GFC_Vector3D pos);
 
 /**
-* @brief checks if a specified tile can be walked on
+* @brief checks if a specified tile can be walked on AND is not a trap
 * @param level the level to check
 * @param tile the tile to check
 * @return 1 if the file is free, 0 otherwise
 */
 Uint8 level_is_tile_free(Level* level, GFC_Vector2D tile);
+
+/**
+* @brief checks if a specified tile is a trap
+* @param level the level to check
+* @param tile the tile to check
+* @return -1 if the tile is invalid or not walkable, 0 if not a trap, trap index otherwise
+*/
+int level_is_tile_trap(Level* level, GFC_Vector2D tile);
 
 /**
 * @brief gets the bounds of a room based on the current position (including all corners)

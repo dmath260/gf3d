@@ -21,6 +21,13 @@ Entity* pokemon_spawn(GFC_Vector3D position, const char* pokemonName, Uint8 team
 Entity* pokemon_enemy_spawn_random();
 
 /**
+* @brief attempts to spawn a Pokemon at a fixed tile in a room on the floor
+* @param tile the tile to spawn the Pokemon on
+* @return the Pokemon if successful or NULL on failure
+*/
+Entity* pokemon_enemy_spawn(GFC_Vector2D tile);
+
+/**
 * @brief relegates the player to a regular Pokemon
 * @note this means replacing its think/update/free/etc. functions
 */

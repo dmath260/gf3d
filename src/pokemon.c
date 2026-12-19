@@ -174,6 +174,21 @@ Entity* pokemon_enemy_spawn_random()
 	return NULL;
 }
 
+Entity* pokemon_enemy_spawn(GFC_Vector2D tile)
+{
+	int i, idx;
+	Level* level;
+	GFC_TextWord enemyName;
+	Uint8 dist;
+	Entity* player;
+	level = level_get_the();
+	if (!level_is_tile_free(level, tile)) return NULL;
+	idx = floor(level->enemyCount * gfc_random());
+	gfc_word_cpy(enemyName, level->enemyList[idx]);
+	if (!enemyName) return NULL;
+	return pokemon_spawn(gfc_vector3d(tile.x, tile.y, 0), enemyName, 1, level->enemyLevels[idx]);
+}
+
 void pokemon_relegate_player()
 {
 	Entity* player;

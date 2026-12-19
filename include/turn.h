@@ -60,6 +60,13 @@ Uint8 turn_set_player(Entity* ent, Uint8 swap);
 Uint8 turn_next_player();
 
 /**
+* @brief gives the entire player team a set amount of xp
+* @param xp the amount of xp to give them
+* @note only gives xp to players who are below level 100
+*/
+void turn_give_player_team_xp(int xp);
+
+/**
 * @brief checks if any entities that can take turns are currently moving
 * @return 0 if everybody's stopped, 1 otherwise
 * @note call when controlling the player or when an NPC is about to attack

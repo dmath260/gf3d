@@ -1,5 +1,7 @@
 #include "simple_logger.h"
 
+#include "gf2d_message_buffer.h"
+
 #include "turn.h"
 #include "player.h"
 
@@ -206,6 +208,28 @@ Uint8 turn_next_player()
 	}
 
 	return 0;
+}
+
+void turn_give_player_team_xp(int xp)
+{
+	int i;
+	GFC_Color color;
+	if (xp <= 0) return;
+	for (i = 0; i < turn_manager.maxPlayers; i++)
+	{
+		if (!turn_manager.turnOrder[i]) continue;
+		if (turn_manager.turnOrder[i]->team) continue;
+		if (turn_manager.turnOrder[i]->hp <= 0) continue;
+		if (turn_manager.turnOrder[i]->lv >= 100) continue;
+		if (turn_manager.turnOrder[i] == player_get_the()) color = GFC_COLOR_YELLOW;
+		else color = GFC_COLOR_GREEN;
+		turn_manager.turnOrder[i]->xp += xp;
+		message_printf_color(color, "%s gained %i Exp. Points!", turn_manager.turnOrder[i]->name, xp);
+		if (turn_manager.turnOrder[i]->xp >= turn_manager.turnOrder[i]->nextLevelXP)
+		{
+			pokemon_level_up(turn_manager.turnOrder[i]);
+		}
+	}
 }
 
 Uint8 turn_anybody_moving()

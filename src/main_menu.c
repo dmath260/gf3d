@@ -137,7 +137,7 @@ Window *main_menu()
     win = gf2d_window_load("menus/main_menu.json");
     if (!win)
     {
-        slog("failed to main menu");
+        slog("failed to open main menu");
         return NULL;
     }
     win->update = main_menu_update;

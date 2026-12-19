@@ -75,9 +75,10 @@ int main(int argc,char *argv[])
     gf2d_actor_init(1000);
     gf2d_windows_init(128, "config/windows.cfg");
     gfc_config_def_load("defs/pokemon.json");
+    gfc_config_def_load("defs/pokemonStats.json");
     gfc_config_def_load("defs/move.json");
     gfc_config_def_load("defs/type.json");
-    gfc_config_def_load("defs/stat.json");
+    gfc_config_def_load("defs/statChanges.json");
     entity_init(1000);
     turn_init(5, 20, 1000);
     battle_init();
@@ -86,6 +87,7 @@ int main(int argc,char *argv[])
     //game init
     slog_sync();
     gf2d_mouse_load("actors/mouse.actor");
+    stat_list();
     move_list();
     main_menu();
 

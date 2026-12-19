@@ -15,11 +15,11 @@ void pmd_start(GFC_TextLine* level)
     if (!level) exitGame();
     srand(SDL_GetTicks());
     level_load("levels/testlevel.json");
-    player_spawn(gfc_vector3d(36, 28, 0), "Mudkip");
-    pokemon_spawn(gfc_vector3d(37, 28, 0), "Treecko", 0);
-    pokemon_spawn(gfc_vector3d(35, 28, 0), "Torchic (F)", 0);
-    pokemon_spawn(gfc_vector3d(36, 27, 0), "Pikachu (M)", 0);
-    pokemon_spawn(gfc_vector3d(37, 27, 0), "Skitty", 0);
+    player_spawn(gfc_vector3d(36, 28, 0), "Mudkip", 10);
+    pokemon_spawn(gfc_vector3d(37, 28, 0), "Treecko", 0, 10);
+    pokemon_spawn(gfc_vector3d(35, 28, 0), "Torchic (F)", 0, 10);
+    pokemon_spawn(gfc_vector3d(36, 27, 0), "Pikachu (M)", 0, 10);
+    pokemon_spawn(gfc_vector3d(37, 27, 0), "Skitty", 0, 10);
     pokemon_enemy_spawn_random();
     pokemon_enemy_spawn_random();
     pokemon_enemy_spawn_random();

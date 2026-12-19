@@ -30,6 +30,7 @@ typedef struct
 	Entity** entityMap;
 	GFC_Vector2I tileSize; // how many tiles wide and tall
 	GFC_TextWord* enemyList;
+	Uint8* enemyLevels;
 	Uint8 enemyCount;
 }Level;
 

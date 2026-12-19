@@ -35,12 +35,12 @@ Entity* player_get_the()
 	return thePlayer;
 }
 
-Entity* player_spawn(GFC_Vector3D position, const char* pokemonName)
+Entity* player_spawn(GFC_Vector3D position, const char* pokemonName, Uint8 lv)
 {
 	PlayerEntityData* data;
 	Entity* self;
 	if (thePlayer) return thePlayer;
-	self = pokemon_spawn(position, pokemonName, 0);
+	self = pokemon_spawn(position, pokemonName, 0, lv);
 	if (!self) return NULL;
 	self->think = player_think;
 	self->update = player_update;

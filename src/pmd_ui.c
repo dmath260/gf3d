@@ -12,6 +12,7 @@
 #include "battle.h"
 
 Window* MoveList = NULL;
+Window* StatList = NULL;
 
 typedef struct
 {
@@ -70,6 +71,7 @@ int move_list_update(Window* win, GFC_List* updateList)
             battle_type_to_color(player->moves[i]->type)
         );
     }
+    return 0;
 }
 
 int move_list_free(Window* win)
@@ -86,7 +88,7 @@ Window* move_list()
     win = gf2d_window_load("menus/move_list.json");
     if (!win)
     {
-        slog("failed to main menu");
+        slog("failed to open move list");
         return NULL;
     }
     win->update = move_list_update;
@@ -101,6 +103,71 @@ Window* move_list()
     data->arrows[3] = '<';
     win->data = data;
     MoveList = win;
+    return win;
+}
+
+int stat_list_draw(Window* win)
+{
+    Entity* player;
+    player = player_get_the();
+
+    // only draw the window if the player is holding the show stats command
+    if (!win) return 1;
+    if (!gfc_input_command_down("show_stats")) return 1;
+    return 0;
+}
+
+int stat_list_update(Window* win, GFC_List* updateList)
+{
+    GFC_TextLine text;
+    Uint8 i;
+    Entity* player;
+
+    player = player_get_the();
+    if (!win || !updateList || !player) return 0;
+    snprintf(
+        text,
+        sizeof(GFC_TextLine),
+        "Level %i (%i XP until next level)",
+        player->lv,
+        player->nextLevelXP - player->xp
+    );
+    gf2d_element_label_set_text(gf2d_window_get_element_by_id(win, 1), text);
+    gf2d_element_set_color(
+        gf2d_window_get_element_by_id(win, 1),
+        battle_type_to_color(player->type1)
+    );
+    snprintf(text, sizeof(GFC_TextLine), "Attack: %i", player->attack);
+    gf2d_element_label_set_text(gf2d_window_get_element_by_id(win, 51), text);
+    snprintf(text, sizeof(GFC_TextLine), "Defense: %i", player->defense);
+    gf2d_element_label_set_text(gf2d_window_get_element_by_id(win, 61), text);
+    snprintf(text, sizeof(GFC_TextLine), "Sp. Attack: %i", player->specialAttack);
+    gf2d_element_label_set_text(gf2d_window_get_element_by_id(win, 71), text);
+    snprintf(text, sizeof(GFC_TextLine), "Sp. Defense: %i", player->specialDefense);
+    gf2d_element_label_set_text(gf2d_window_get_element_by_id(win, 81), text);
+    return 0;
+}
+
+int stat_list_free(Window* win)
+{
+    if (!win) return 0;
+    StatList = NULL;
+}
+
+Window* stat_list()
+{
+    Window* win;
+    if (StatList) return NULL;
+    win = gf2d_window_load("menus/stat_list.json");
+    if (!win)
+    {
+        slog("failed to open stat list");
+        return NULL;
+    }
+    win->update = stat_list_update;
+    win->free_data = stat_list_free;
+    win->draw = stat_list_draw;
+    StatList = win;
     return win;
 }
 

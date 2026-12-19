@@ -700,7 +700,7 @@
     <None Include="..\defs\type.json">
       <Filter>Resource Files\Defs</Filter>
     </None>
-    <None Include="..\defs\stat.json">
+    <None Include="..\defs\statChanges.json">
       <Filter>Resource Files\Defs</Filter>
     </None>
     <None Include="..\config\font.cfg">
@@ -753,6 +753,9 @@
     </None>
     <None Include="..\shaders\particle.vert">
       <Filter>Resource Files\Shaders\Particle</Filter>
+    </None>
+    <None Include="..\defs\pokemonStats.json">
+      <Filter>Resource Files\Defs</Filter>
     </None>
   </ItemGroup>
 </Project>

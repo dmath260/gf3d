@@ -3,6 +3,8 @@
 #include "gfc_config.h"
 #include "gfc_config_def.h"
 
+#include "gf2d_message_buffer.h"
+
 #include "level.h"
 #include "pokemon.h"
 #include "player.h"
@@ -12,7 +14,41 @@
 int pokemon_think(Entity* self);
 void pokemon_free(Entity* self);
 
-Entity* pokemon_spawn(GFC_Vector3D position, const char* pokemonName, Uint8 team)
+Uint8 pokemon_load_stats(Entity* self, Uint8 justSpawned)
+{
+	SJson* statDef, * stats, * lvStats;
+	if (!self || !self->id) return 0;
+	statDef = gfc_config_def_get_by_name("pokemonStats", self->id);
+	if (!statDef)
+	{
+		slog("Could not load stats for entity %s (id %s)", self, self->id);
+		return 0;
+	}
+	stats = sj_object_get_value(statDef, "stats");
+	if (!sj_is_array(stats))
+	{
+		slog("Could not find stats data for entity %s (id %s)", self, self->id);
+		return 0;
+	}
+
+	lvStats = sj_array_get_nth(stats, self->lv - 1);
+	if (justSpawned) sj_object_get_int(lvStats, "xp", &self->xp);
+	sj_object_get_int(lvStats, "hp", &self->maxHP);
+	sj_object_get_uint8(lvStats, "attack", &self->attack);
+	sj_object_get_uint8(lvStats, "defense", &self->defense);
+	sj_object_get_uint8(lvStats, "specialAttack", &self->specialAttack);
+	sj_object_get_uint8(lvStats, "specialDefense", &self->specialDefense);
+
+	if (self->lv < 100)
+	{
+		lvStats = sj_array_get_nth(stats, self->lv);
+		sj_object_get_int(lvStats, "xp", &self->nextLevelXP);
+	}
+	else self->nextLevelXP = INT_MAX;
+	return 1;
+}
+
+Entity* pokemon_spawn(GFC_Vector3D position, const char* pokemonName, Uint8 team, Uint8 lv)
 {
 	Entity* self;
 	Level* level;
@@ -22,6 +58,8 @@ Entity* pokemon_spawn(GFC_Vector3D position, const char* pokemonName, Uint8 team
 	GFC_Vector3D scale;
 	int count, i;
 	BattleMove* moveData;
+	GFC_TextWord id;
+
 	if (!pokemonName) return NULL;
 	pokemonDef = gfc_config_def_get_by_name("pokemon", pokemonName);
 	if (!pokemonDef)
@@ -59,14 +97,24 @@ Entity* pokemon_spawn(GFC_Vector3D position, const char* pokemonName, Uint8 team
 	self->type1 = battle_type_to_enum(str);
 	str = sj_object_get_string(pokemonDef, "type2");
 	self->type2 = battle_type_to_enum(str);
+	sj_object_get_uint8(pokemonDef, "xpYield", &self->xpYield);
 
-	self->level = 10; // change all this when adding level-up stuff
-	sj_object_get_int(pokemonDef, "hp", &self->maxHP);
+	str = sj_object_get_string(pokemonDef, "id");
+	if (!str)
+	{
+		slog("Could not find entity stats for %s", pokemonName);
+		entity_free(self);
+		return NULL;
+	}
+	gfc_word_cpy(self->id, str);
+	if (lv < 1 || lv > 100) lv = 10;
+	self->lv = lv;
+	if (!pokemon_load_stats(self, 1))
+	{
+		entity_free(self);
+		return NULL;
+	}
 	self->hp = self->maxHP;
-	sj_object_get_uint8(pokemonDef, "attack", &self->attack);
-	sj_object_get_uint8(pokemonDef, "defense", &self->defense);
-	sj_object_get_uint8(pokemonDef, "specialAttack", &self->specialAttack);
-	sj_object_get_uint8(pokemonDef, "specialDefense", &self->specialDefense);
 
 	for (i = 0; i < 6; i++) self->statChanges[i] = 10;
 
@@ -120,7 +168,7 @@ Entity* pokemon_enemy_spawn_random()
 		idx = floor(level->enemyCount * gfc_random());
 		gfc_word_cpy(enemyName, level->enemyList[idx]);
 		if (!enemyName) continue;
-		return pokemon_spawn(gfc_vector3d(tile.x, tile.y, 0), enemyName, 1);
+		return pokemon_spawn(gfc_vector3d(tile.x, tile.y, 0), enemyName, 1, level->enemyLevels[idx]);
 	}
 
 	return NULL;
@@ -135,6 +183,48 @@ void pokemon_relegate_player()
 	player->update = NULL;
 	player->free = pokemon_free;
 	player->data = NULL;
+}
+
+void pokemon_level_up(Entity* self)
+{
+	int oldMaxHP;
+	Uint8 oldAttack, oldDefense, oldSpAtk, oldSpDef;
+	GFC_Color color;
+	if (!self || self->xp < self->nextLevelXP) return;
+	if (self == player_get_the()) color = GFC_COLOR_YELLOW;
+	else color = GFC_COLOR_GREEN;
+	oldMaxHP = self->maxHP;
+	oldAttack = self->attack;
+	oldDefense = self->defense;
+	oldSpAtk = self->specialAttack;
+	oldSpDef = self->specialDefense;
+	while (self->xp >= self->nextLevelXP) // might gain enough XP to level up multiple times
+	{
+		self->lv += 1;
+		pokemon_load_stats(self, 0);
+	}
+	message_printf_color(color, "%s grew to Level %u!", self->name, self->lv); // r/unexpectedfactorial
+	if (self->maxHP > oldMaxHP)
+	{
+		self->hp += self->maxHP - oldMaxHP;
+		message_printf_color(color, "%s's HP went up %i!", self->name, self->maxHP - oldMaxHP);
+	}
+	if (self->attack > oldAttack)
+	{
+		message_printf_color(color, "%s's Attack went up %i!", self->name, self->attack - oldAttack);
+	}
+	if (self->defense > oldDefense)
+	{
+		message_printf_color(color, "%s's Defense went up %i!", self->name, self->defense - oldDefense);
+	}
+	if (self->specialAttack > oldSpAtk)
+	{
+		message_printf_color(color, "%s's Sp. Atk went up %i!", self->name, self->specialAttack - oldSpAtk);
+	}
+	if (self->specialDefense > oldSpDef)
+	{
+		message_printf_color(color, "%s's Sp. Def went up %i!", self->name, self->specialDefense - oldSpDef);
+	}
 }
 
 Uint8 pokemon_find_valid_adjacent_tiles(Entity* self)

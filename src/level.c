@@ -118,6 +118,7 @@ Level* level_load(const char* filename)
 	const char* str;
 	Level* level;
 	int i, j, index, enemyCount;
+	Uint8 lv;
 
 	json = sj_load(filename);
 	if (!json)
@@ -182,12 +183,19 @@ Level* level_load(const char* filename)
 		return NULL;
 	}
 	level->enemyList = gfc_allocate_array(sizeof(GFC_TextWord), enemyCount);
+	level->enemyLevels = gfc_allocate_array(sizeof(Uint8), enemyCount);
 	for (i = 0; i < enemyCount; i++)
 	{
 		ent = sj_array_get_nth(rows, i);
 		if (!ent) continue;
-		str = sj_get_string_value(ent);
-		if (str) gfc_word_cpy(level->enemyList[i], str);
+		str = sj_object_get_string(ent, "name");
+		if (str)
+		{
+			gfc_word_cpy(level->enemyList[i], str);
+			sj_object_get_uint8(ent, "level", &lv);
+			if (!(lv >= 1 && lv <= 100)) lv = 10;
+			level->enemyLevels[i] = lv;
+		}
 	}
 	level->enemyCount = enemyCount;
 
@@ -326,6 +334,7 @@ void level_free(Level* level)
 	free(level->tileMap);
 	free(level->entityMap);
 	free(level->enemyList);
+	free(level->enemyLevels);
 	free(level);
 	theLevel = NULL;
 }

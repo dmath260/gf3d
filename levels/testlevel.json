@@ -10,12 +10,30 @@
     },
     "lightRange": 6,
     "enemies": [
-      "Turtwig",
-      "Chimchar",
-      "Piplup",
-      "Bidoof",
-      "Shinx",
-      "Buizel (M)"
+      {
+        "name": "Turtwig",
+        "level": 10
+      },
+      {
+        "name": "Chimchar",
+        "level": 10
+      },
+      {
+        "name": "Piplup",
+        "level": 10
+      },
+      {
+        "name": "Bidoof",
+        "level": 10
+      },
+      {
+        "name": "Shinx",
+        "level": 10
+      },
+      {
+        "name": "Buizel (M)",
+        "level": 10
+      }
     ],
     "tileDim": 16,
     "tilemap": [

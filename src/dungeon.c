@@ -15,6 +15,8 @@
 #define TILE_HALLWAY    1
 #define TILE_ROOM_START 2
 
+// Code largely based on Spike Chunsoft's Pokémon Mystery Dungeon series (specifically Red Rescue Team)
+
 enum
 {
     DIR_RIGHT = 0,
@@ -2596,7 +2598,7 @@ GeneratedDungeon dungeon_generate(const DungeonGenParams* params)
             {
                 level->trapMap[dungeon_tile_index(
                     (int)validTiles[i].x,
-                    (int)validTiles[i].y)] = dungeon_rand_range(1, 6);
+                    (int)validTiles[i].y)] = dungeon_rand_range(1, 7);
             }
         }
 
